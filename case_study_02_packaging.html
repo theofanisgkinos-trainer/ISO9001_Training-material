@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study Επιθεώρησης (ISO 9001): Έλεγχος Βάρους &amp; Νομοθεσία ΔΙ.Ε.Π.Π.Υ.</title>
+  <style>
+    :root {
+      --primary: #064e3b;
+      --primary-mid: #0f766e;
+      --primary-light: #ecfdf5;
+      --secondary: #1e3a8a;
+      --secondary-light: #eff6ff;
+      --accent: #b45309;
+      --accent-light: #fffbeb;
+      --danger: #991b1b;
+      --danger-light: #fef2f2;
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #d1fae5;
+      --border-neutral: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    /* Εξαίρεση για το πλαίσιο σημειώσεων των εκπαιδευομένων */
+    textarea.notes-input {
+      -webkit-user-select: text !important;
+      -moz-user-select: text !important;
+      -ms-user-select: text !important;
+      user-select: text !important;
+      width: 100%;
+      min-height: 130px;
+      padding: 14px;
+      margin-top: 10px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      font-size: 0.95rem;
+      color: #0f172a;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    textarea.notes-input:focus {
+      outline: none;
+      border-color: var(--primary-mid);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 50px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #022c22 0%, #064e3b 55%, #0f766e 100%);
+      color: #ffffff;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(2, 44, 34, 0.18);
+    }
+
+    .badge-header {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      padding: 4px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    header h1 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+    }
+
+    header p {
+      color: #a7f3d0;
+      font-size: 1rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-neutral);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      padding: 10px 16px;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tabs-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      flex: 1;
+    }
+
+    .tab-btn {
+      white-space: nowrap;
+      padding: 10px 18px;
+      border: 1px solid var(--border-neutral);
+      background: #f1f5f9;
+      color: var(--text);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(6, 78, 59, 0.3);
+    }
+
+    .print-btn {
+      white-space: nowrap;
+      padding: 10px 18px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .print-btn:hover {
+      background: #92400e;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border-neutral);
+      border-radius: 12px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .card h2 {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: #0f172a;
+      margin: 16px 0 8px 0;
+    }
+
+    .callout {
+      border-left: 5px solid var(--primary-mid);
+      background: var(--primary-light);
+      padding: 18px 20px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 22px;
+    }
+
+    .callout.gold {
+      border-left-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: var(--danger-light);
+    }
+
+    .callout.blue {
+      border-left-color: var(--secondary);
+      background: var(--secondary-light);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      display: block;
+      color: #0f172a;
+    }
+
+    .value-add-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+      margin-bottom: 12px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .nc-box {
+      background: #fffafa;
+      border: 2px solid #fca5a5;
+      border-left: 6px solid #991b1b;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+
+    .nc-tag {
+      display: inline-block;
+      background: #991b1b;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .clause-badge {
+      display: inline-block;
+      background: #064e3b;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 5px;
+      margin-right: 6px;
+    }
+
+    .e-sign {
+      font-family: 'Times New Roman', serif;
+      font-size: 1.15em;
+      font-weight: 700;
+      padding: 0 3px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .chart-wrapper {
+      background: #ffffff;
+      border: 1px solid var(--border-neutral);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 16px 0;
+      text-align: center;
+    }
+
+    .print-tab-banner {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-neutral);
+    }
+
+    @media print {
+      @page {
+        margin: 14mm 12mm 18mm 12mm;
+        @bottom-right {
+          content: counter(page) " / " counter(pages);
+          font-family: 'Segoe UI', system-ui, sans-serif;
+          font-size: 9pt;
+          color: #475569;
+          font-weight: 600;
+        }
+      }
+
+      body {
+        background: #ffffff;
+        padding: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .nav-wrapper {
+        display: none !important;
+      }
+
+      header {
+        padding: 16px 18px;
+        margin-bottom: 16px;
+        box-shadow: none !important;
+      }
+
+      header h1 {
+        font-size: 1.45rem;
+      }
+
+      .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      .tab-content {
+        display: none !important;
+      }
+
+      .tab-content.active {
+        display: block !important;
+      }
+
+      .tab-content.active .print-tab-banner {
+        display: block !important;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #064e3b;
+        background: #ecfdf5;
+        border-left: 5px solid #064e3b;
+        padding: 10px 16px;
+        margin-bottom: 18px;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .card, .callout, .nc-box, .chart-wrapper, .stat-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+
+      textarea.notes-input {
+        border: 1px dashed #64748b;
+        background: #ffffff;
+      }
+
+      footer {
+        margin-top: 24px;
+        padding-top: 10px;
+        border-top: 1px solid #cbd5e1;
+        text-align: center;
+        font-size: 0.82rem;
+        color: #475569;
+      }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+
+  <header>
+    <div class="badge-header">🔍 Case Study Επιθεώρησης ISO 9001 • Παρ. 7.1.5, 8.2.2, 8.5.1, 9.1.1 &amp; 7.5.3</div>
+    <h1>Έλεγχος Καθαρού Βάρους Προσυσκευασμένων Προϊόντων</h1>
+    <p>Μετρολογική καταλληλότητα ζυγού, στατιστικός κίνδυνος ελλιποβαρών &amp; νομοθετική συμμόρφωση (ΔΙ.Ε.Π.Π.Υ.)</p>
+  </header>
+
+  <div class="nav-wrapper">
+    <div class="nav-container">
+      <div class="tabs-scroll" id="tabsBar">
+        <button class="tab-btn active" data-tab="tab1" data-pdf="1_Senario_Epitheorisis_Askhsh">📋 1. Το Σενάριο &amp; Ερωτήσεις Επιθεώρησης</button>
+        <button class="tab-btn" data-tab="tab2" data-pdf="2_Analysi_kai_Diatyposi_Mi_Symmorfoseon">⚖️ 2. Ανάλυση &amp; Διατύπωση Μη Συμμορφώσεων</button>
+      </div>
+      <button class="print-btn" onclick="printActiveTab()">🖨 Εκτύπωση Καρτέλας</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- ==================== ΚΑΡΤΕΛΑ 1: ΣΕΝΑΡΙΟ ==================== -->
+    <div id="tab1" class="tab-content active">
+      <div class="print-tab-banner">📋 1. Το Σενάριο &amp; Ερωτήσεις Επιθεώρησης</div>
+
+      <div class="callout">
+        <span class="callout-title">🏭 Πλαίσιο Επιθεώρησης (Case Study Πεδίου)</span>
+        <p style="margin-bottom: 0;">Κατά τη διάρκεια επιθεώρησης κατά ISO 9001:2015 σε γραμμή συσκευασίας <strong>υγρού προϊόντος καθαρισμού</strong> σε πλαστικά δοχεία των <strong>5 kg <span class="e-sign">℮</span></strong> (όπως αναγράφεται στην ετικέτα), ο επιθεωρητής παρατηρεί τη διαδικασία ρύθμισης της συσκευαστικής μηχανής και ελέγχου του βάρους των παραγόμενων παρτίδων.</p>
+      </div>
+      <div class="callout blue">
+        <span class="callout-title">⚖️ Νομοθετικό Πλαίσιο (Κριτήριο Αναφοράς)</span>
+        <p style="margin-bottom: 0;">Η ισχύουσα ελληνική νομοθεσία (<a href="https://search.et.gr/el/fek/?fekId=553249" target="_blank" rel="noopener noreferrer" style="color: #1e3a8a; font-weight: 700; text-decoration: underline;">
+  Κανόνες ΔΙ.Ε.Π.Π.Υ. (Υ.Α. 91354 / 30.08.2017 • ΦΕΚ Β' 2983) ↗
+</a>, Άρθρο 7, Παρ. 3) ορίζει ως <strong>Μέγιστο Ανεκτό Αρνητικό Σφάλμα (ΜΑΑΣ)</strong> για προσυσκευασμένα προϊόντα που φέρουν τη σήμανση <span class="e-sign">℮</span> και έχουν ονομαστική ποσότητα (Q<sub>n</sub>) 5.000 g τα <strong>75 g</strong> (άρα κατώτατο ανεκτό όριο ατομικής συσκευασίας: <strong>4.925 g</strong>).</p>
+      </div>
+
+      <div class="card">
+        <h2>🔎 1. Τι διαπιστώνει ο Επιθεωρητής στη γραμμή συσκευασίας</h2>
+        <ul>
+                    <li><strong>Εξοπλισμός μέτρησης:</strong> Για τον αρχικό έλεγχο και τη ρύθμιση της συσκευαστικής μηχανής χρησιμοποιείται επιτραπέζιος ζυγός με βήμα ανάγνωσης (υποδιαίρεση) <strong>d = 50 g</strong>, ο οποίος <strong>διαθέτει έγκυρο Πιστοποιητικό Διακρίβωσης</strong> σε ισχύ από διαπιστευμένο εργαστήριο.</li>
+          <li><strong>Προετοιμασία συσκευασίας:</strong>
+          <ul style="margin-top: 6px; margin-bottom: 6px;">
+            <li><strong>Υπολογισμός βάρους περιέκτη (Απόβαρο):</strong> Για τον υπολογισμό του βάρους του κενού δοχείου, ο Υπεύθυνος Συσκευασίας παίρνει από μια παλέτα περιεκτών <strong>10 τυχαία δείγματα</strong>, τα ζυγίζει και επαληθεύει ότι ο μέσος όρος (~150 g) συμφωνεί με τις προδιαγραφές του προμηθευτή. Δεν τηρείται επίσημο αρχείο καταγραφής αυτών των ζυγίσεων.</li>
+            <li><strong>Αρχική ρύθμιση της συσκευαστικής μηχανής:</strong> Ο Υπεύθυνος Συσκευασίας εκκινεί τη συσκευαστική μηχανή και ζυγίζει <strong>10 συνεχόμενους γεμάτους περιέκτες</strong>. Εκτελεί ρυθμίσεις στη μηχανή και επαναλαμβάνει τις ζυγίσεις μέχρι το μικτό βάρος των γεμάτων περιεκτών να είναι ~5.150 g. Δεν τηρείται επίσημο αρχείο καταγραφής αυτών των ζυγίσεων.</li>
+          </ul>
+        </li>
+
+	<li><strong>Κατά τη διάρκεια της συσκευασίας:</strong> Κάθε μισή ώρα περίπου επαναλαμβάνεται η ζύγιση 10 συνεχόμενων γεμάτων περιεκτών, προς επιβεβαίωση ότι η μηχανή εξακολουθεί να είναι "εντός προδιαγραφών". Δεν τηρείται επίσημο αρχείο καταγραφής αυτών των ζυγίσεων.</li>
+          <li><strong>Αρχεία ελέγχου παρτίδας:</strong> Δεν τηρούνται επαρκή αρχεία ελέγχου και καταγραφής του καθαρού βάρους ανά παρτίδα συσκευασμένων προϊόντων, παρά μόνο το συνολικό <strong>ισοζύγιο μάζας της δεξαμενής</strong> (π.χ. δεξαμενή 800 kg γεμίζει 160 δοχεία των 5 kg).</li>
+          <li><strong>Επισήμανση προϊόντος:</strong> Το προϊόν είναι <strong>υγρό προϊόν καθαρισμού</strong>, αλλά στην ετικέτα του η ονομαστική ποσότητα αναγράφεται σε μονάδες βάρους με το σύμβολο ΕΚ: <strong>«Καθαρό Βάρος: 5 kg <span class="e-sign">℮</span>»</strong> αντί για μονάδες όγκου (λίτρα).</li>
+          
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>💬 2. Η απάντηση του Υπεύθυνου Συσκευασίας</h2>
+        <div class="callout gold" style="margin-bottom: 0;">
+          <span class="callout-title">🗣️ Επιχείρημα Επιθεωρούμενου:</span>
+          <p style="margin-bottom: 0;"><em>«Δεν υπάρχει κανένα πρόβλημα με τον ζυγό — είδατε κι εσείς ότι είναι διακριβωμένος — ούτε χρειάζεται να κρατάμε χαρτιά για κάθε παρτίδα. Αφενός μετράμε 10 άδεια μπιτόνια από κάθε παλέτα για να βρίσκουμε το απόβαρο, αφετέρου ξέρουμε ότι η δεξαμενή έχει 800 κιλά προϊόντος και βγάζουμε 160 δοχεία των 5 κιλών (800 ÷ 160 = 5,00 kg μέσος όρος). Άρα η παρτίδα μας είναι απολύτως νόμιμη και ακριβής!»</em></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎯 3. Ερωτήσεις Άσκησης</h2>
+        <p>Μελετήστε τα παραπάνω δεδομένα και απαντήστε στα εξής ερωτήματα:</p>
+        <ol>
+          <li><strong>Εντοπίζετε Μη Συμμορφώσεις (ΜΣ);</strong> Εάν ναι, ποιες είναι και πώς τις αξιολογείτε (<strong>Major</strong> ή <strong>Minor</strong>);</li>
+          <li><strong>Με ποιες παραγράφους του Προτύπου ISO 9001:2015</strong> συνδέεται η κάθε διαπίστωση;</li>
+          <li><strong>Πώς αξιολογείτε τη μέθοδο μέτρησης του απόβαρου</strong> (10 τυχαία δείγματα ανά παλέτα στον ίδιο ζυγό των 50 g);</li>
+          <li><strong>Πώς καταρρίπτετε τεχνικά και νομοθετικά</strong> το επιχείρημα του «ισοζυγίου μάζας της δεξαμενής» (800 kg ÷ 160 = 5 kg) και τι σημαίνει η παρουσία του συμβόλου <strong>«<span class="e-sign">℮</span>»</strong> στην ετικέτα;</li>
+          <li><strong>Τι θα ερευνήσετε αναφορικά με την ετικέτα</strong> (υγρό καθαριστικό σε kg αντί για λίτρα) βάσει των Κανόνων ΔΙ.Ε.Π.Π.Υ.;</li>
+        </ol>
+
+        <label for="trainee-notes" style="display:block; margin-top: 14px; font-weight: 700; color: var(--primary);">✍️ Χώρος Σημειώσεων (Εντοπισμένες ΜΣ, Παράγραφοι ISO 9001:2015 &amp; Διατύπωση):</label>
+        <textarea id="trainee-notes" class="notes-input" placeholder="Πληκτρολογήστε εδώ τις σημειώσεις και τις απαντήσεις σας..."></textarea>
+      </div>
+    </div>
+    <!-- ==================== ΚΑΡΤΕΛΑ 2: ΑΝΑΛΥΣΗ & ΛΥΣΕΙΣ ==================== -->
+    <div id="tab2" class="tab-content">
+      <div class="print-tab-banner">⚖️ 2. Ανάλυση &amp; Διατύπωση Μη Συμμορφώσεων</div>
+
+            <!-- 1. ΕΠΙΣΗΜΗ ΔΙΑΤΥΠΩΣΗ MAJOR ΜΣ -->
+      <div class="nc-box">
+        <div class="nc-tag">🚨 Major Μη Συμμόρφωση • ISO 9001:2015 Παρ. 8.5.1 (β) &amp; (γ)</div>
+        <h3 style="margin-top: 0; color: #7f1d1d;">Επίσημη Διατύπωση Έκθεσης Επιθεώρησης:</h3>
+        <p style="margin-bottom: 10px;">Ο Οργανισμός δεν ικανοποιεί τις απαιτήσεις του Προτύπου <strong>ISO 9001:2015</strong> αναφορικά με τον έλεγχο της παραγωγής προϊόντων [<strong>παράγραφος 8.5.1, εδάφια (β) και (γ)</strong>]. Πιο συγκεκριμένα, κατά τη συσκευασία υγρών προϊόντων καθαρισμού ονομαστικού βάρους 5 kg <span class="e-sign">℮</span>:</p>
+        <p style="margin-bottom: 8px; padding-left: 14px;"><strong>(α)</strong> Για τη μέτρηση του απόβαρου, τον αρχικό έλεγχο, τη ρύθμιση και τον περιοδικό έλεγχο (ανά 30 λεπτά) της συσκευαστικής μηχανής χρησιμοποιείται μη κατάλληλος για τις απαιτούμενες μετρήσεις ζυγός (υποδιαίρεσης d = 50 g), με αβεβαιότητα μέτρησης συγκρίσιμη με το προβλεπόμενο από τη Νομοθεσία (<strong>Κανόνες ΔΙ.Ε.Π.Π.Υ., Υ.Α. 91354 / 30.08.2017, Άρθρο 7, Παράγραφος 3</strong>) Μέγιστο Ανεκτό Αρνητικό Σφάλμα (<strong>75 g</strong>).</p>
+        <p style="margin-bottom: 10px; padding-left: 14px;"><strong>(β)</strong> Δεν τηρούνται επίσημα αρχεία ελέγχου και καταγραφής των μετρήσεων απόβαρου, αρχικής ρύθμισης και περιοδικών ελέγχων καθαρού βάρους ανά παρτίδα συσκευασμένων προϊόντων, προκειμένου να αποδεικνύεται η συμμόρφωση με το αναγραφόμενο βάρος στην ετικέτα των προϊόντων (<strong>Κανόνες ΔΙ.Ε.Π.Π.Υ., Υ.Α. 91354 / 30.08.2017, Άρθρο 7, Παράγραφος 6</strong>).</p>
+        <p style="margin-bottom: 0; font-size: 0.92rem; color: #7f1d1d;"><strong>Αιτιολόγηση χαρακτηρισμού ως Major:</strong> Αφορά άμεση μη συμμόρφωση με εφαρμοστέα νομοθετική απαίτηση (Κανόνες ΔΙ.Ε.Π.Π.Υ. &amp; απαιτήσεις σήμανσης «<span class="e-sign">℮</span>») και αυξημένο κίνδυνο διάθεσης ελλιποβαρών προϊόντων στην αγορά.</p>
+      </div>
+
+
+      <!-- 2. ΑΞΙΟΛΟΓΗΣΗ ΤΟΥ ΑΠΟΒΑΡΟΥ (10 ΔΕΙΓΜΑΤΑ) & ΣΥΝΔΕΔΕΜΕΝΕΣ ΜΣ -->
+      <div class="card" style="border-radius: 14px; margin-bottom: 14px;">
+        <h2>⚖️ Αξιολόγηση Απόβαρου</h2>
+        <p>Η επιλογή λήψης <strong>10 τυχαίων περιεκτών ανά παλέτα</strong> για τον υπολογισμό του μέσου απόβαρου είναι σωστή ως στατιστική ιδέα, <strong>αλλά στην πράξη αποτυγχάνει για 3 λόγους</strong>:</p>
+        <ol>
+        <li><strong>Ανεπαρκής διακριτική ικανότητα ζυγού για τη μέτρηση απόβαρου (d = 50 g):</strong> Η μέτρηση περιέκτη μάζας ~150 g σε ζυγό με υποδιαίρεση d = 50 g εισάγει σφάλμα στρογγυλοποίησης έως ±25 g ανά δείγμα (ποσοστιαίο σφάλμα ~16,7%), καθιστώντας τη μέτρηση μετρολογικά αναξιόπιστη. Για τον προσδιορισμό απόβαρου της τάξης των 150 g απαιτείται ζυγός υψηλότερης διακριτικής ικανότητας (υποδιαίρεσης d ≤ 1 g ή 2 g).</li>
+          <li><strong>Απουσία τεκμηρίωσης:</strong> Ο μέσος όρος υπολογίζεται προφορικά/πρόχειρα χωρίς να τηρείται επίσημο αρχείο απόβαρου ανά παλέτα ή παρτίδα παραγωγής.</li>
+          <li><strong>Διασπορά μεταξύ παρτίδων δοχείων:</strong> Ενδεχόμενες αποκλίσεις στο βάρος, οφειλόμενες σε διαφορετικές μήτρες (καλούπια) ή παρτίδες παραγωγής του προμηθευτή πλαστικών, μειώνουν άμεσα το περιθώριο ασφαλείας του ΜΑΑΣ (75 g).</li>
+        </ol>
+</div>
+<div class="card" style="border-radius: 14px; margin-bottom: 14px;">
+
+        <h2>⚙️ Αξιολόγηση Αρχικής Ρύθμισης &amp; Ελέγχου ανά 30 Λεπτά</h2>
+        <ol>
+          <li><strong>Συνδυασμένο σφάλμα μέτρησης (Μικτό − Απόβαρο):</strong> Η ρύθμιση και ο περιοδικός έλεγχος της μηχανής βάσει μικτού βάρους (~5.150 g) στον ίδιο ζυγό (d = 50 g) αθροίζουν την αβεβαιότητα του απόβαρου και του μικτού βάρους. Έτσι, μια συστηματική απόκλιση (bias) της τάξης των −50 g (πραγματικό καθαρό βάρος 4.950 g) παραμένει αόρατη για τον χειριστή.</li>
+          <li><strong>Αναποτελεσματικός έλεγχος διεργασίας ανά 30 λεπτά:</strong> Παρότι η δειγματοληψία 10 συνεχόμενων περιεκτών ανά μισή ώρα αποτελεί ορθή πρόθεση παρακολούθησης, η εκτέλεσή της με ακατάλληλο ζυγό δεν μπορεί να ανιχνεύσει σταδιακή μετατόπιση (drift) της γεμιστικής μηχανής προς το όριο ΜΑΑΣ (4.925 g).</li>
+          <li><strong>Απουσία τεκμηριωμένων πληροφοριών (ISO 9001 §8.5.1 (γ) &amp; §9.1.1):</strong> Η μη τήρηση αρχείων από τους περιοδικούς ελέγχους (ανά 30 λεπτά) στερεί από τον Οργανισμό κάθε αντικειμενική απόδειξη συμμόρφωσης της παρτίδας και καθιστά αδύνατο τον εντοπισμό/δέσμευση τυχόν ελλιποβαρών προϊόντων σε περίπτωση απόκλισης.</li>
+        </ol>
+</div>
+<div class="card" style="border-radius: 14px;">
+        <h2>🔗 Επιπλέον Συνδεδεμένες Μη Συμμορφώσεις (Audit Trail):</h2>
+        <ul style="margin-bottom: 0;">
+          <li><span class="clause-badge">Παρ. 7.1.5.1 (α)</span> <strong>Μη κατάλληλος πόρος μέτρησης:</strong> Ο ζυγός ανάγνωσης d = 50 g παραβιάζει τον κανόνα <strong>TUR ≥ 4:1</strong> έναντι του ΜΑΑΣ (75 g) και αδυνατεί να διακρίνει με ασφάλεια νόμιμο από ελλιποβαρές προϊόν κάτω των 4.950 g.</li>
+          <li><span class="clause-badge">Παρ. 8.1 (ε) &amp; 9.1.1 (α)</span> <strong>Απουσία αρχείων παρακολούθησης &amp; μέτρησης:</strong> Η αναγραφή του συμβόλου <strong>«<span class="e-sign">℮</span>»</strong> (π.δ. 16/1982 (ΦΕΚ 2/Α/1982)) δεσμεύει νομικά την εταιρεία να τηρεί τεκμηριωμένο στατιστικό έλεγχο παρτίδας — κάτι που δεν γίνεται.</li>
+          <li><span class="clause-badge">Παρ. 7.5.3.2</span> <strong>Έλεγχος εξωτερικών εγγράφων:</strong> Επιφύλαξη/έλεγχος για το αν οι <em>Κανόνες ΔΙ.Ε.Π.Π.Υ. (Υ.Α. 91354/2017)</em> περιλαμβάνονται επικαιροποιημένοι στο Μητρώο Νομοθεσίας του Οργανισμού.</li>
+        </ul>
+      </div>
+                  <div class="callout gold">
+        <div class="value-add-badge">💡 Κρίσιμο Μετρολογικό Δίδαγμα • Παρ. 7.1.5.1 vs 7.1.5.2</div>
+        <span class="callout-title">⚖️ Γιατί το έγκυρο Πιστοποιητικό Διακρίβωσης του ζυγού (d = 50 g) ΔΕΝ αίρει τη Μη Συμμόρφωση;</span>
+        <p style="margin-bottom: 6px;">Παρότι ο ζυγός διαθέτει έγκυρη διακρίβωση (καλύπτοντας τυπικά την <strong>παρ. 7.1.5.2</strong>), η διακρίβωση πιστοποιεί απλώς ότι το όργανο μετράει σωστά <em>εντός των ορίων της δικής του υποδιαίρεσης</em> — δεν μπορεί να θεραπεύσει την εγγενή <strong>ακαταλληλότητα του πόρου μέτρησης (παρ. 7.1.5.1)</strong>.</p>
+                <p style="margin-bottom: 0;">Ακόμη και ένας <strong>άριστα διακριβωμένος</strong> ζυγός βήματος <strong>d = 50 g</strong> στρογγυλοποιεί κάθε ένδειξη ανά 50 g (οποιοδήποτε βάρος από 5.125 g έως 5.175 g εμφανίζεται ως <em>5.150 g</em>). Σύμφωνα με την <strong>ISO 9001:2015 (παρ. 7.1.5.1)</strong>, τον μετρολογικό κανόνα <strong>TUR ≥ 4:1</strong> και τη διεθνή σύσταση <a href="https://www.oiml.org/en/files/pdf_r/r087-e16.pdf" target="_blank" rel="noopener noreferrer" style="color: #92400e; font-weight: 700; text-decoration: underline;">OIML R 87:2016 (§4.1.3, σελ. 15) ↗</a>, η διευρυμένη αβεβαιότητα μέτρησης των οργάνων ελέγχου δεν επιτρέπεται να υπερβαίνει το <strong>0,2 × T (1/5 του ΜΑΑΣ)</strong> (0,2 × 75 g = <strong>15 g</strong>). Επομένως, το πιστοποιητικό διακρίβωσης σε ισχύ <em>δεν καθιστά κατάλληλο</em> έναν ακατάλληλο για την συγκεκριμένη χρήση ζυγό!</p>
+
+      </div>
+
+      <!-- 3. ΕΥΡΗΜΑ ΠΡΟΣΤΙΘΕΜΕΝΗΣ ΑΞΙΑΣ: ΥΓΡΟ ΚΑΘΑΡΙΣΤΙΚΟ ΣΕ KG VS LITERS -->
+      <div class="callout blue">
+        <div class="value-add-badge">⭐ Εύρημα Προστιθέμενης Αξίας • ΔΙ.Ε.Π.Π.Υ. Άρθρο 5, παρ. 2</div>
+        <span class="callout-title"><span class="clause-badge">Παρ. 8.2.2 (α)</span> Υγρό Προϊόν Καθαρισμού σε Κιλά (5 kg <span class="e-sign">℮</span>) αντί για Λίτρα (L)</span>
+        <p style="margin-bottom: 8px;">Σύμφωνα με τους <strong>Κανόνες ΔΙ.Ε.Π.Π.Υ. (Υ.Α. 91354/2017, Άρθρο 5, παρ. 2)</strong>: <em>«Σε προϊόντα εκτός των τροφίμων που διατίθενται σε υγρή μορφή αλλά έχουν <strong>πολύ υψηλό ιξώδες σε θερμοκρασία περιβάλλοντος</strong>, η ονομαστική ποσότητα του καθαρού περιεχομένου μπορεί να αναγράφεται σε μονάδα μέτρησης βάρους (κιλό-kg, γραμμάριο-g)»</em>.</p>
+        <p style="margin-bottom: 0;"><strong>Η Προστιθέμενη Αξία του Επιθεωρητή:</strong> Επειδή η ελληνική νομοθεσία <strong>δεν ορίζει αριθμητικό όριο</strong> (σε cP ή mPa·s) για το «πολύ υψηλό ιξώδες», ο επιθεωρητής προτείνει στον Οργανισμό να τεκμηριώσει (μέσω τεχνικού δελτίου / μέτρησης ιξώδους) ότι το συγκεκριμένο καθαριστικό είναι όντως παχύρρευστο (π.χ. τζελ/παχύρρευστο υγρό) ώστε να καλύπτεται νόμιμα από την εξαίρεση του Άρθρου 5 παρ. 2 — διαφορετικά (αν είναι λεπτόρρευστο σαν νερό) υποχρεούται να αναγράφει όγκο (L).</p>
+      </div>
+      <!-- 4. ΣΤΑΤΙΣΤΙΚΗ ΑΝΑΛΥΣΗ ΜΕ ΑΠΛΑ ΛΟΓΙΑ & ΔΙΟΡΘΩΜΕΝΟ SVG -->
+      <div class="card">
+        <h2>📈 Γιατί το «Ισοζύγιο Μάζας» είναι Παγίδα</h2>
+                <p>Το επιχείρημα της εταιρείας (<em>800 kg δεξαμενή ÷ 160 δοχεία = 5.000 g μέσος όρος</em>) επικαλείται <strong>μόνο τον Κανόνα Α</strong> της Παραγράφου 2 του Άρθρου 7 των ΔΙ.Ε.Π.Π.Υ. (μέσος όρος παρτίδας X̄ ≥ 5.000 g), αλλά παραβλέπει τους <strong>Κανόνες Β και Γ</strong> για τις συσκευασίες με σήμα <strong>«<span class="e-sign">℮</span>»</strong>:</p>
+        <ul>
+          <li><strong>Κανόνας Β (Όριο T<sub>1</sub> = 4.925 g):</strong> Το ποσοστό των συσκευασιών με αρνητικό σφάλμα ≥ 75 g (δηλ. <strong>&lt; 4.925 g</strong>) πρέπει να είναι <em>«αρκετά μικρό»</em> (στον επίσημο δειγματοληπτικό έλεγχο αποδοχής παρτίδας αντιστοιχεί σε <strong>≤ 2,5%</strong>).</li>
+          <li><strong>Κανόνας Γ (Απόλυτο όριο T<sub>2</sub> = 4.850 g):</strong> <strong>Καμία</strong> προσυσκευασία με αρνητικό σφάλμα ανώτερο του διπλασίου του ΜΑΑΣ (2 × 75 g = 150 g, δηλ. <strong>&lt; 4.850 g</strong>) δεν επιτρέπεται να φέρει το σήμα <strong>«<span class="e-sign">℮</span>»</strong>.</li>
+        </ul>
+
+
+                <div class="stat-grid">
+          <div class="stat-card">
+            <strong style="color: var(--primary);">🔹 Τι εκφράζει η τυπική απόκλιση σ = 30 g;</strong>
+            <p style="margin-top: 6px; margin-bottom: 0; font-size: 0.92rem;">Αποτελεί το μέτρο της εγγενούς διεργασιακής διασποράς (μεταβλητότητας) της γεμιστικής μηχανής κατά την πλήρωση. Ακόμη και όταν η διεργασία είναι κεντραρισμένη στην ονομαστική τιμή (μ = 5.000 g), οι επιμέρους συσκευασίες κατανέμονται γύρω από τον μέσο όρο (περίπου το 68% εντός 4.970–5.030 g και το 95% εντός 4.940–5.060 g).</p>
+          </div>
+                    <div class="stat-card">
+            <strong style="color: var(--danger);">🔸 Τι εκφράζει η πιθανότητα P(X &lt; 4.925 g);</strong>
+            <p style="margin-top: 6px; margin-bottom: 0; font-size: 0.92rem;">Εκφράζει το ποσοστό των συσκευασιών της παρτίδας που παρουσιάζουν αρνητικό σφάλμα μεγαλύτερο του ΜΑΑΣ (&lt; 4.925 g). Βάσει του <strong>Κανόνα Β</strong> (Άρθρο 7 ΔΙ.Ε.Π.Π.Υ.), το ποσοστό αυτό πρέπει να είναι <em>«αρκετά μικρό»</em> (≤ 2,5% στον έλεγχο παρτίδας) — ενώ στο Σενάριο Β εκτοξεύεται στο <strong>20,23%</strong> (καθιστώντας την παρτίδα μη αποδεκτή).</p>
+          </div>
+        </div>
+
+          <div class="chart-wrapper">
+          <strong style="display:block; margin-bottom: 10px; color: #0f172a; font-size: 1rem;">Κατανομή Καθαρού Βάρους Παρτίδας: Σύγκριση Σεναρίου Α (μ = 5.000 g) και Σεναρίου Β (μ = 4.950 g)</strong>
+          <svg viewBox="0 0 820 370" style="width: 100%; max-width: 780px; height: auto; font-family: 'Segoe UI', system-ui, sans-serif;">
+            <!-- Άξονες & Οριζόντιο Πλέγμα -->
+            <line x1="75" y1="305" x2="785" y2="305" stroke="#334155" stroke-width="2"/>
+            <line x1="75" y1="75" x2="75" y2="305" stroke="#334155" stroke-width="2"/>
+            <line x1="75" y1="248" x2="785" y2="248" stroke="#e2e8f0" stroke-dasharray="4"/>
+            <line x1="75" y1="190" x2="785" y2="190" stroke="#e2e8f0" stroke-dasharray="4"/>
+            <line x1="75" y1="132" x2="785" y2="132" stroke="#e2e8f0" stroke-dasharray="4"/>
+
+            <!-- Ετικέτες Άξονα Χ (4800 έως 5100 g -> εύρος 710px, 2.367px ανά g) -->
+            <g font-size="12" fill="#334155" text-anchor="middle">
+              <text x="75" y="326">4.800 g</text>
+              <text x="193" y="326">4.850 g</text>
+              <text x="312" y="326">4.900 g</text>
+              <text x="430" y="326" font-weight="bold" fill="#dc2626">4.950 g</text>
+              <text x="548" y="326" font-weight="bold" fill="#0f766e">5.000 g</text>
+              <text x="667" y="326">5.050 g</text>
+              <text x="785" y="326">5.100 g</text>
+              <text x="430" y="355" font-weight="bold" font-size="13" fill="#0f172a">Καθαρό Βάρος Συσκευασίας (g)</text>
+            </g>
+
+            <!-- Ετικέτα Άξονα Ψ -->
+            <text x="24" y="190" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle" transform="rotate(-90 24 190)">Πυκνότητα Πιθανότητας</text>
+
+            <!-- Σκιασμένη περιοχή ελλιποβαρών X < 4925g (x = 370.8) -->
+            <path d="M 210 305 C 265 303, 315 255, 371 154 L 371 305 Z" fill="rgba(220, 38, 38, 0.22)"/>
+
+            <!-- Κάθετη διακεκομμένη γραμμή κορυφής Σεναρίου Β (μ = 4.950g, x = 430) -->
+            <line x1="430" y1="90" x2="430" y2="305" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5,5"/>
+            <text x="430" y="83" font-size="11.5" font-weight="bold" fill="#dc2626" text-anchor="middle">μ = 4.950 g</text>
+
+            <!-- Κάθετη διακεκομμένη γραμμή κορυφής Σεναρίου Α (μ = 5.000g, x = 548) -->
+            <line x1="548" y1="90" x2="548" y2="305" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5,5"/>
+            <text x="548" y="83" font-size="11.5" font-weight="bold" fill="#0f766e" text-anchor="middle">μ = 5.000 g</text>
+
+            <!-- Καμπύλη Σεναρίου Β (Κόκκινη, μ = 4950g) -->
+            <path d="M 210 305 C 275 303, 322 250, 371 154 C 397 104, 413 90, 430 90 C 447 90, 463 104, 489 154 C 538 250, 585 303, 650 305" fill="none" stroke="#dc2626" stroke-width="3"/>
+
+            <!-- Καμπύλη Σεναρίου Α (Πράσινη, μ = 5000g) -->
+            <path d="M 328 305 C 393 303, 440 250, 489 154 C 515 104, 531 90, 548 90 C 565 90, 581 104, 607 154 C 656 250, 703 303, 768 305" fill="none" stroke="#0f766e" stroke-width="3"/>
+
+            <!-- Κάθετη Γραμμή Ορίου ΜΑΑΣ 4925g (x = 370.8) -->
+            <line x1="371" y1="75" x2="371" y2="305" stroke="#7f1d1d" stroke-width="2.5" stroke-dasharray="7,4"/>
+            <rect x="242" y="96" width="122" height="24" rx="4" fill="#fef2f2" stroke="#fca5a5"/>
+            <text x="303" y="112" font-size="11.5" font-weight="bold" fill="#7f1d1d" text-anchor="middle">Όριο: 4.925 g</text>
+
+                        <!-- Υπόμνημα -->
+            <rect x="75" y="10" width="710" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+            <line x1="90" y1="32" x2="115" y2="32" stroke="#0f766e" stroke-width="3"/>
+            <text x="122" y="36" font-size="12" fill="#0f172a" font-weight="600">Σενάριο Α: μ = 5.000 g  →  P(X &lt; 4.925) = 0,62%</text>
+            <line x1="435" y1="32" x2="460" y2="32" stroke="#dc2626" stroke-width="3"/>
+            <text x="467" y="36" font-size="12" fill="#0f172a" font-weight="600">Σενάριο Β: μ = 4.950 g  →  P(X &lt; 4.925) = 20,23%</text>
+          </svg>
+
+        </div>
+
+
+        <ul style="margin-bottom: 0;">
+          <li><strong>Σενάριο Α (Πράσινη καμπύλη — Σωστή ρύθμιση στα 5.000 g):</strong> Μόλις <strong>0,62%</strong> των δοχείων (περίπου <strong>6 στα 1.000 δοχεία</strong>) πέφτουν κάτω από 4.925 g — κίνδυνος πρακτικά μηδενικός.</li>
+          <li><strong>Σενάριο Β (Κόκκινη καμπύλη — Σφάλμα ρύθμισης −50 g λόγω ζυγού &amp; απόβαρου, άρα μ = 4.950 g):</strong> Ολόκληρη η καμπύλη μετατοπίζεται αριστερά κατά 50 g. Τώρα το <strong>20,23%</strong> των δοχείων (<strong>1 στα 5 δοχεία!</strong>) παρουσιάζει αρνητικό σφάλμα μεγαλύτερο του ΜΑΑΣ (< 4.925 g), <strong>παραβιάζοντας κατά πολύ τον Κανόνα Β (όριο ~2,5%)</strong>.</li>
+        </ul>
+      
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid var(--primary); border-radius: 6px; padding: 14px 16px; margin-top: 16px; font-size: 0.9rem;">
+          <strong style="color: var(--primary); display: block; margin-bottom: 6px;">📐 Μεθοδολογία Υπολογισμού Πιθανότητας (Τυπική Κανονική Κατανομή Z):</strong>
+          <p style="margin-bottom: 6px;">Η πιθανότητα εμφάνισης ελλιποβαρούς συσκευασίας <strong>P(X &lt; 4.925 g)</strong> υπολογίζεται μέσω τυποποίησης με τον δείκτη <strong>z = (x − μ) / σ</strong> (ή στο Excel μέσω της συνάρτησης <code>=NORM.DIST(4925; μ; 30; TRUE)</code>):</p>
+          <ul style="margin-bottom: 0;">
+            <li><strong>Σενάριο Α (μ = 5.000 g):</strong> z = (4.925 − 5.000) / 30 = <strong>−2,50</strong> &rarr; P(Z &lt; −2,50) = 0,00621 (<strong>0,62%</strong>)</li>
+            <li><strong>Σενάριο Β (μ = 4.950 g):</strong> z = (4.925 − 4.950) / 30 = <strong>−0,833</strong> &rarr; P(Z &lt; −0,833) = 0,20233 (<strong>20,23%</strong>)</li>
+          </ul>
+        </div>
+</div>
+      <!-- 5. ΣΥΜΠΕΡΑΣΜΑ & ΔΙΟΡΘΩΤΙΚΕΣ ΕΝΕΡΓΕΙΕΣ -->
+      <div class="callout gold" style="margin-bottom: 0;">
+        <span class="callout-title">✅ Συμπέρασμα &amp; Απαιτούμενες Διορθωτικές Ενέργειες</span>
+        <p style="margin-bottom: 8px;">Η υφιστάμενη πρακτική παραβιάζει πολλαπλές απαιτήσεις του Προτύπου <strong>ISO 9001:2015</strong>, αλλά και της <strong>εφαρμοστέας Νομοθεσίας</strong> και εκθέτει άμεσα τον Οργανισμό σε βαριά πρόστιμα σε περίπτωση αγορανομικού ελέγχου (ΔΙ.Ε.Π.Π.Υ.). Απαιτούνται:</p>
+        <ol style="margin-bottom: 0;">
+          <li><strong>Εγκατάσταση κατάλληλου ζυγιστικού εξοπλισμού</strong> (υποδιαίρεσης d ≤ 5 g για τον έλεγχο παρτίδας και d ≤ 1–2 g για το απόβαρο) και διακρίβωσή του.</li>
+          <li><strong>Τυποποιημένη καταγραφή ζυγίσεων</strong> και τήρηση αρχείων στατιστικού ελέγχου καθαρού βάρους ανά παρτίδα (βάσει απαιτήσεων σήμανσης «<span class="e-sign">℮</span>»).</li>
+          <li><strong>Τεκμηρίωση ιξώδους προϊόντος</strong> (για την τεκμηρίωση χρήσης kg αντί L βάσει Άρθρου 5 παρ. 2 ΔΙ.Ε.Π.Π.Υ.) και επικαιροποίηση του Μητρώου Νομοθεσίας.</li>
+        </ol>
+      </div>
+    </div>
+
+    <footer>
+      Case Study Εκπαίδευσης Επιθεωρητών ISO 9001 • Παρ. 7.1.5, 8.2.2, 8.5.1, 9.1.1 &amp; 7.5.3
+    </footer>
+
+  </div>
+
+  <script>
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+
+        btn.classList.add('active');
+        const targetId = btn.getAttribute('data-tab');
+        document.getElementById(targetId).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    function printActiveTab() {
+      const originalTitle = document.title;
+      const activeBtn = document.querySelector('.tab-btn.active');
+      const pdfName = activeBtn ? activeBtn.getAttribute('data-pdf') : 'Case_Study_ISO9001';
+
+      document.title = pdfName;
+      window.print();
+
+      setTimeout(() => {
+        document.title = originalTitle;
+      }, 500);
+    }
+
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('copy', e => {
+      if (e.target.tagName !== 'TEXTAREA') e.preventDefault();
+    });
+    document.addEventListener('cut', e => {
+      if (e.target.tagName !== 'TEXTAREA') e.preventDefault();
+    });
+    document.addEventListener('selectstart', e => {
+      if (e.target.tagName !== 'TEXTAREA') e.preventDefault();
+    });
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'F12' || e.keyCode === 123) {
+        e.preventDefault();
+        return false;
+      }
+      if (e.ctrlKey && ['c', 'x', 'a'].includes(e.key.toLowerCase()) && document.activeElement.tagName === 'TEXTAREA') {
+        return true;
+      }
+      if (e.ctrlKey && ['c', 'x', 'u', 's', 'a'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+        return false;
+      }
+      if (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+        return false;
+      }
+    });
+  </script>
+</body>
+</html>
