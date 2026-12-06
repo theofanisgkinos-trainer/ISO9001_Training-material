@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework 4 – Απαντήσεις: Κεφάλαιο 8 – Λειτουργία (Παρ. 8.1 – 8.5.4)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      margin: 0;
+      padding: 24px 16px;
+      line-height: 1.6;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #ffffff;
+      padding: 28px 32px;
+    }
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    header h1 { margin: 0 0 6px 0; font-size: 1.65rem; font-weight: 700; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.96rem; }
+    .content { padding: 28px 32px; }
+    .intro-box {
+      background: #f8fafc;
+      border-left: 5px solid var(--primary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 22px;
+      margin-bottom: 28px;
+    }
+    .intro-box p { margin: 0; font-size: 0.98rem; }
+    .case-block {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+    .case-block h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+    .scenario-recap {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+    .answer-box {
+      background: var(--success-bg);
+      border-left: 5px solid var(--success);
+      border-top: 1px solid #bbf7d0;
+      border-right: 1px solid #bbf7d0;
+      border-bottom: 1px solid #bbf7d0;
+      border-radius: 0 8px 8px 0;
+      padding: 18px 20px;
+    }
+    .answer-box h4 {
+      margin: 0 0 10px 0;
+      color: var(--success);
+      font-size: 1.06rem;
+    }
+    .answer-box p { margin: 0 0 10px 0; }
+    .answer-box ul, .answer-box ol { margin: 6px 0 12px 0; padding-left: 22px; }
+    .answer-box li { margin-bottom: 7px; }
+    .clause-tag {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .auditor-note {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn);
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      margin-top: 12px;
+      font-size: 0.94rem;
+      color: #78350f;
+    }
+    .actions { text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .btn-print {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
+    }
+    .btn-print:hover { background-color: #172554; }
+    footer {
+      background: #f8fafc;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; border: none; max-width: 100%; }
+      header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .actions { display: none !important; }
+      .case-block { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge-top">Εκπαιδευτικό Υλικό • Homework 4 – Απαντήσεις • Κεφάλαιο 8 (Παρ. 8.1 – 8.5.4)</div>
+    <h1>ISO 9001:2026 — Προτεινόμενες Απαντήσεις &amp; Οδηγός Αξιολόγησης</h1>
+    <p>Επιθεώρηση Διεργασιών Λειτουργίας (Μέρος Α) • Σεμινάριο Επικεφαλής Επιθεωρητών ΣΔΠ</p>
+  </header>
+  <div class="content">
+    <div class="intro-box">
+      <p>
+        <strong>🎯 Σκοπός Οδηγού Απαντήσεων:</strong> Παρακάτω παρατίθεται η κανονιστική τεκμηρίωση και η μεθοδολογία ελέγχου (<em>audit trails</em>) που αναμένεται να αναπτύξει ένας <strong>Επικεφαλής Επιθεωρητής (Lead Auditor)</strong> κατά το ISO 9001:2026 σε κάθε περιστατικό.
+      </p>
+    </div>
+
+    <!-- ΑΠΑΝΤΗΣΗ ΠΕΡΙΣΤΑΤΙΚΟΥ 1 -->
+    <div class="case-block">
+      <h3>Περιστατικό 1 — Εξωτερικοί Πάροχοι Διεργασιών vs Προϊόντων</h3>
+      <div class="scenario-recap">
+        <strong>Σύνοψη ευρήματος:</strong> Ο Οργανισμός εφαρμόζει τα ίδια κριτήρια αξιολόγησης (τιμή, παράδοση, οπτικός έλεγχος) τόσο στον Προμηθευτή Α (τυποποιημένες βίδες) όσο και στον Προμηθευτή Β (φασόν ηλεκτροστατική βαφή &amp; θερμική σκλήρυνση ιατροτεχνολογικών εξαρτημάτων), θεωρώντας ότι το πιστοποιητικό ISO 9001 του Προμηθευτή Β αρκεί.
+      </div>
+      <div class="answer-box">
+        <span class="clause-tag">ISO 9001:2026 • Παρ. 8.4.1, 8.4.2, 8.4.3 &amp; 8.5.1 (στ)</span>
+        <h4>✅ Προτεινόμενη Απάντηση &amp; Τεκμηρίωση</h4>
+        <p>
+          <strong>Δεν αρκεί</strong> η κατοχή πιστοποιητικού ISO 9001 και ο απλός οπτικός έλεγχος παραλαβής. Υπάρχει <strong>Μη Συμμόρφωση στις Παρ. 8.4.2 &amp; 8.4.3</strong>, για τους εξής λόγους:
+        </p>
+        <ul>
+          <li><strong>Τι καλύπτει το πιστοποιητικό ISO 9001 του Προμηθευτή Β:</strong> Αποτελεί έγκυρο κριτήριο αξιολόγησης και επιλογής (<strong>Παρ. 8.4.1</strong>) και παρέχει δικαιολογημένη εμπιστοσύνη ότι ο Προμηθευτής Β λειτουργεί ένα γενικό Σύστημα Διαχείρισης Ποιότητας, <strong>εφόσον είναι διαπιστευμένο και καλύπτει τις συγκεκριμένες διεργασίες</strong>. Ο Οργανισμός <em>δεν</em> υποχρεούται να επαναλάβει επιθεώρηση συστήματος από το μηδέν.</li>
+          <li><strong>Τι ΔΕΝ καλύπτει το πιστοποιητικό ISO 9001:</strong> Το πιστοποιητικό του Προμηθευτή Β δεν μπορεί να γνωρίζει τις <strong>ειδικές τεχνικές απαιτήσεις</strong> του συγκεκριμένου ιατροτεχνολογικού εξαρτήματος (π.χ. απαιτούμενο πάχος βαφής σε μm, προφίλ θερμοκρασίας/χρόνου θερμικής σκλήρυνσης, επιτρεπόμενα υλικά, ικανότητα χειριστών).</li>
+          <li><strong>Τι οφείλει να πράξει η επιθεωρούμενη εταιρεία:</strong>
+            <ol>
+              <li><strong>Διαφοροποίηση κριτηρίων &amp; ελέγχων (Παρ. 8.4.2):</strong> Να καθορίσει αυστηρότερο τύπο και έκταση ελέγχου για τον Προμηθευτή Β σε σχέση με τις απλές βίδες, ανάλογα με την επίδραση της διεργασίας στην ασφάλεια/συμμόρφωση του ιατροτεχνολογικού προϊόντος.</li>
+              <li><strong>Κοινοποίηση ειδικών απαιτήσεων (Παρ. 8.4.3):</strong> Να διαβιβάζει γραπτώς στον Προμηθευτή Β τις ακριβείς προδιαγραφές διεργασίας, τα κριτήρια έγκρισης προϊόντων/διεργασιών, τυχόν απαιτήσεις ικανότητας προσωπικού και τα απαιτούμενα πιστοποιητικά/αρχεία ανά παρτίδα.</li>
+              <li><strong>Ειδική Διεργασία – Επικύρωση &amp; Τεκμήρια (Παρ. 8.5.1-στ):</strong> Επειδή <strong>η θερμική σκλήρυνση και η πρόσφυση βαφής δεν μπορούν να επαληθευτούν πλήρως με απλό οπτικό έλεγχο στην παραλαβή</strong>, ο Οργανισμός πρέπει να απαιτεί αντικειμενικά τεκμήρια (π.χ. καμπύλες κλιβάνου, μετρήσεις πάχους βαφής/πρόσφυσης ή πιστοποιητικό συμμόρφωσης παρτίδας) πριν την αποδέσμευση.</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!-- ΑΠΑΝΤΗΣΗ ΠΕΡΙΣΤΑΤΙΚΟΥ 2 -->
+    <div class="case-block">
+      <h3>Περιστατικό 2 — Διεργασία Επικαιροποίησης Εφαρμοστέας Νομοθεσίας</h3>
+      <div class="scenario-recap">
+        <strong>Σύνοψη ευρήματος:</strong> Βιομηχανία έτοιμων γευμάτων &amp; σαλτσών • Ενημερώνεται παθητικά για νομοθετικές αλλαγές (από τον εξωτερικό σύμβουλο ή τον κλαδικό τύπο), ενώ ο Διευθυντής Ποιότητας θεωρεί ότι η νομοθεσία τροφίμων αφορά τον ΕΦΕΤ και όχι την επιθεώρηση ISO 9001.
+      </div>
+      <div class="answer-box">
+        <span class="clause-tag">ISO 9001:2026 • Παρ. 8.2.2 (α)(1), 8.2.3.1 (δ), 8.3.3 (β) &amp; APG Guidance</span>
+        <h4>✅ Προτεινόμενη Απάντηση &amp; Τεκμηρίωση</h4>
+        <p>
+          <strong>(α) Απάντηση στον Διευθυντή Ποιότητας (Εύρος Επιθεώρησης ISO 9001):</strong><br>
+          Ορθώς ο επιθεωρητής ISO 9001 <strong>δεν λειτουργεί ως κρατικός ελεγκτής του ΕΦΕΤ</strong> (δεν διενεργεί κανονιστική επιθεώρηση συμμόρφωσης τροφίμων). Ωστόσο, σύμφωνα με την <strong>Παράγραφο 8.2.2 (α)(1)</strong> και την καθοδήγηση <em>ISO 9001 APG Guidance on Statutory and regulatory requirements</em>, ο επιθεωρητής ISO 9001 ελέγχει υποχρεωτικά αν ο Οργανισμός διαθέτει <strong>συστηματική διεργασία εντοπισμού, παρακολούθησης, επικαιροποίησης και ενσωμάτωσης</strong> της ισχύουσας νομοθεσίας στις προδιαγραφές και τις ετικέτες των προϊόντων του. Η παθητική αναμονή («αν το διαβάσουμε στον κλαδικό τύπο ή αν μας το πει ο εξωτερικός σύμβουλος») συνιστά <strong>Μη Συμμόρφωση στην Παρ. 8.2.2</strong>, διότι η ευθύνη εντοπισμού της νομοθεσίας ανήκει στον ίδιο τον Οργανισμό (ακόμη κι αν χρησιμοποιεί εξωτερικό σύμβουλο, οφείλει να ελέγχει την παροχή υπηρεσίας από αυτόν βάσει της <strong>Παρ. 8.4</strong>).
+        </p>
+        <p>
+          <strong>(β) Πώς επιθεωρούμε τη διεργασία στην πράξη &amp; τι αντικειμενικά τεκμήρια ζητάμε:</strong>
+        </p>
+        <ol>
+          <li><strong>Πηγές &amp; Συχνότητα Παρακολούθησης (Παρ. 8.2.2 &amp; 4.2):</strong> Ζητάμε να δούμε ποιες επίσημες πηγές παρακολουθούνται συστηματικά (π.χ. Εφημερίδα της Κυβερνήσεως, EUR-Lex, εγκύκλιοι ΕΦΕΤ/ΥΠΑΑΤ, δελτία ΣΕΒΤ) και ποιος έχει την ευθύνη ελέγχου τους (<strong>5.3</strong>).</li>
+          <li><strong>Σύμβαση &amp; Παραδοτέα Εξωτερικού Συμβούλου (Παρ. 8.4):</strong> Εάν βασίζονται στον εξωτερικό σύμβουλο, ζητάμε τη σύμβαση/εντολή (αν περιλαμβάνει ρητά την υποχρέωση τακτικής νομοθετικής ενημέρωσης) και τα <strong>αρχεία ενημερώσεων</strong> που έχει αποστείλει.</li>
+          <li><strong>Δοκιμή Διαδρομής (Audit Trail) μίας πρόσφατης νομοθετικής αλλαγής (Παρ. 8.2.4, 8.3.6 &amp; 7.5.3):</strong> Επιλέγουμε μία πραγματική πρόσφατη τροποποίηση της νομοθεσίας τροφίμων (π.χ. νέα απαίτηση επισήμανσης αλλεργιογόνων, αλλαγή ορίων προσθέτων ή υλικών συσκευασίας) και ελέγχουμε:
+            <ul>
+              <li>Πότε εντοπίστηκε η αλλαγή;</li>
+              <li>Πώς μεταφράστηκε σε αλλαγή στις προδιαγραφές προϊόντος/μακέτες ετικετών;</li>
+              <li>Πώς αποσύρθηκαν οι παλαιές ετικέτες (<strong>7.5.3.2</strong>) και πώς ενημερώθηκαν η Παραγωγή και οι Προμήθειες (<strong>7.4</strong>);</li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ΑΠΑΝΤΗΣΗ ΠΕΡΙΣΤΑΤΙΚΟΥ 3 -->
+    <div class="case-block">
+      <h3>Περιστατικό 3 — Έλεγχος Πνευματικής Ιδιοκτησίας Πελάτη</h3>
+      <div class="scenario-recap">
+        <strong>Σύνοψη ευρήματος:</strong> Ακυκλοφόρητα σχέδια &amp; εμπορικά σήματα πελατών αποθηκεύονται σε κοινόχρηστο φάκελο δικτύου (<code>\\Server\Public\Clients</code>) προσβάσιμο από όλο το προσωπικό, ενώ χάθηκε USB stick με σχέδια πελάτη χωρίς να ενημερωθεί ο πελάτης επειδή υπήρχε backup.
+      </div>
+      <div class="answer-box">
+        <span class="clause-tag">ISO 9001:2026 • Παρ. 8.5.3 (Περιουσία που ανήκει σε πελάτες ή εξωτερικούς παρόχους)</span>
+        <h4>✅ Προτεινόμενη Απάντηση &amp; Τεκμηρίωση</h4>
+                <p>
+          <strong>(α) Πώς αντιμετωπίζει το ISO 9001:2026 τα ψηφιακά αρχεία και τα ακυκλοφόρητα σχέδια των πελατών:</strong><br>
+          Το ISO 9001:2026 τα αντιμετωπίζει ως <strong>περιουσία που ανήκει σε πελάτες (Παρ. 8.5.3)</strong>. Η κανονιστική απαίτηση της παραγράφου <strong>8.5.3</strong> υποχρεώνει τον Οργανισμό να επιδεικνύει τη δέουσα φροντίδα στην περιουσία πελατών όσο βρίσκεται υπό τον έλεγχό του ή χρησιμοποιείται από αυτόν, να την ταυτοποιεί, να την επαληθεύει, να την προστατεύει και να τη διαφυλάσσει (καθώς και να αναφέρει τυχόν απώλεια ή ζημιά). Η διευκρινιστική <em>Σημείωση</em> της παραγράφου 8.5.3 (η οποία δεν συνιστά αυτοτελή απαίτηση, αλλά επεξηγεί το εύρος εφαρμογής της) αποσαφηνίζει ρητά ότι ως «περιουσία» νοούνται και άυλα/ψηφιακά στοιχεία, όπως η <strong>πνευματική ιδιοκτησία</strong> (σχέδια, μακέτες, εμπορικά σήματα) και τα <strong>προσωπικά δεδομένα</strong>.
+        </p>
+
+        <p>
+          <strong>(β) Οι 2 διακριτές Μη Συμμορφώσεις βάσει της Παραγράφου 8.5.3:</strong>
+        </p>
+        <ol>
+          <li><strong>Μη Συμμόρφωση 1 — Ανεπαρκής προστασία και διαφύλαξη περιουσίας πελάτη (Παρ. 8.5.3, 2ο εδάφιο):</strong> Η αποθήκευση εμπιστευτικών/ακυκλοφόρητων σχεδίων σε κοινόχρηστο φάκελο (<code>\\Server\Public\Clients</code>) με ελεύθερη πρόσβαση ανάγνωσης και αντιγραφής σε μη εξουσιοδοτημένο προσωπικό (αποθήκη, λογιστήριο) εκθέτει την πνευματική ιδιοκτησία του πελάτη σε κίνδυνο διαρροής. Δεν εφαρμόζονται δικαιώματα πρόσβασης (<em>access controls</em>) ανά ρόλο/έργο.</li>
+          <li><strong>Μη Συμμόρφωση 2 — Μη αναφορά απώλειας περιουσίας στον πελάτη &amp; έλλειψη τεκμηρίωσης συμβάντος (Παρ. 8.5.3, 3ο εδάφιο):</strong> Το πρότυπο απαιτεί ρητά ότι <em>«εάν η περιουσία πελάτη ή εξωτερικού παρόχου χαθεί, υποστεί ζημιά ή άλλως κριθεί ακατάλληλη για χρήση, ο Οργανισμός πρέπει <strong>να το αναφέρει στον πελάτη</strong> ή στον εξωτερικό πάροχο και <strong>να διατηρεί τεκμηριωμένη πληροφορία σχετικά με το τι συνέβη</strong>»</em>. Η ύπαρξη αντιγράφου ασφαλείας (<em>backup</em>) στον server <strong>δεν απαλλάσσει</strong> τον Οργανισμό από την υποχρέωση ενημέρωσης, διότι το απολεσθέν USB stick (εφόσον δεν ήταν κρυπτογραφημένο) συνιστά απώλεια/έκθεση εμπιστευτικής πνευματικής ιδιοκτησίας.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn-print" onclick="window.print()">
+        🖨️ Εκτύπωση &amp; Αποθήκευση Απαντήσεων (PDF)
+      </button>
+    </div>
+  </div>
+  <footer>
+    Σεμινάριο Επιθεωρητών Συστημάτων Διαχείρισης Ποιότητας ISO 9001:2026 • TOTAL CERT
+  </footer>
+</div>
+<script>
+  // 1. Αποκλεισμός δεξιού κλικ
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+  });
+  // 2. Αποκλεισμός copy / cut
+  document.addEventListener('copy', function(e) {
+    e.preventDefault();
+  });
+  document.addEventListener('cut', function(e) {
+    e.preventDefault();
+  });
+  // 3. Αποκλεισμός συντομεύσεων αντιγραφής, αποθήκευσης και προβολής κώδικα
+  document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey || e.metaKey) {
+      const key = e.key.toLowerCase();
+      if (['u', 's', 'c', 'x', 'a'].includes(key)) {
+        e.preventDefault();
+      }
+    }
+    if (e.key === 'F12') {
+      e.preventDefault();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+    }
+  });
+</script>
+</body>
+</html>
+
