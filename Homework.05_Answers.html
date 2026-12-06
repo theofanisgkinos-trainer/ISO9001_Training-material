@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework 5 – Απαντήσεις: Λειτουργία (Μέρος Β) &amp; Βελτίωση (Παρ. 8.5.5 – 8.7 &amp; Κεφ. 10)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      margin: 0;
+      padding: 24px 16px;
+      line-height: 1.6;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #ffffff;
+      padding: 28px 32px;
+    }
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    header h1 { margin: 0 0 6px 0; font-size: 1.65rem; font-weight: 700; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.96rem; }
+    .content { padding: 28px 32px; }
+    .intro-box {
+      background: #f8fafc;
+      border-left: 5px solid var(--primary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      padding: 16px 22px;
+      margin-bottom: 28px;
+    }
+    .intro-box p { margin: 0; font-size: 0.98rem; }
+    .case-block {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+    .case-block h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: var(--primary);
+      font-size: 1.2rem;
+    }
+    .scenario-recap {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+    .answer-box {
+      background: var(--success-bg);
+      border-left: 5px solid var(--success);
+      border-top: 1px solid #bbf7d0;
+      border-right: 1px solid #bbf7d0;
+      border-bottom: 1px solid #bbf7d0;
+      border-radius: 0 8px 8px 0;
+      padding: 18px 20px;
+    }
+    .answer-box h4 {
+      margin: 0 0 10px 0;
+      color: var(--success);
+      font-size: 1.06rem;
+    }
+    .answer-box p { margin: 0 0 10px 0; }
+    .answer-box ul, .answer-box ol { margin: 6px 0 12px 0; padding-left: 22px; }
+    .answer-box li { margin-bottom: 7px; }
+    .clause-tag {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    .auditor-note {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn);
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      margin-top: 12px;
+      font-size: 0.94rem;
+      color: #78350f;
+    }
+    .actions { text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .btn-print {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
+    }
+    .btn-print:hover { background-color: #172554; }
+    footer {
+      background: #f8fafc;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; border: none; max-width: 100%; }
+      header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .actions { display: none !important; }
+      .case-block { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge-top">Εκπαιδευτικό Υλικό • Homework 5 – Απαντήσεις • Κεφάλαιο 8 (Παρ. 8.5.5 – 8.7) &amp; Κεφάλαιο 10</div>
+    <h1>ISO 9001:2026 — Προτεινόμενες Απαντήσεις &amp; Οδηγός Αξιολόγησης</h1>
+    <p>Επιθεώρηση Λειτουργίας (Μέρος Β) &amp; Βελτίωσης • Σεμινάριο Επικεφαλής Επιθεωρητών ΣΔΠ</p>
+  </header>
+  <div class="content">
+    <div class="intro-box">
+      <p>
+        <strong>🎯 Σκοπός Οδηγού Απαντήσεων:</strong> Παρακάτω παρατίθεται η κανονιστική τεκμηρίωση και η μεθοδολογία ελέγχου (<em>audit trails</em>) που αναμένεται να αναπτύξει ένας <strong>Επικεφαλής Επιθεωρητής (Lead Auditor)</strong> κατά το ISO 9001:2026 σε κάθε περιστατικό.
+      </p>
+    </div>
+
+    <!-- ΑΠΑΝΤΗΣΗ ΠΕΡΙΣΤΑΤΙΚΟΥ 1 -->
+    <div class="case-block">
+      <h3>Περιστατικό 1 — Δραστηριότητες μετά την Παράδοση &amp; Εξωτερικά Συνεργεία Service</h3>
+      <div class="scenario-recap">
+        <strong>Σύνοψη ευρήματος:</strong> Εταιρεία εισαγωγής, εγκατάστασης &amp; τεχνικής υποστήριξης εξοπλισμού κλιματισμού/ψύξης (με 2ετή εγγύηση, συμβόλαια συντήρησης &amp; <em>F-gases</em>) χρησιμοποιεί εξωτερικά συνεργεία ψυκτικών τηρώντας μόνο τα τιμολόγιά τους, ενώ ο Υπεύθυνος Τεχνικής Υποστήριξης θεωρεί ότι η ευθύνη λήγει στην παράδοση (αγνοώντας περιοδικούς ελέγχους διαρροών και ανακύκλωση ΑΗΗΕ).
+      </div>
+      <div class="answer-box">
+        <span class="clause-tag">ISO 9001:2026 • Παρ. 8.5.5 (και σύνδεση με 8.4, 8.2.1-α &amp; 7.2)</span>
+        <h4>✅ Προτεινόμενη Απάντηση &amp; Τεκμηρίωση</h4>
+        <p>
+          <strong>(α) Αξιολόγηση της στάσης του Υπεύθυνου Τεχνικής Υποστήριξης:</strong><br>
+          Η θέση του Υπεύθυνου Τεχνικής Υποστήριξης <strong>δεν είναι αποδεκτή</strong> και συνιστά <strong>Μη Συμμόρφωση στην Παράγραφο 8.5.5 (Δραστηριότητες μετά την παράδοση)</strong>:
+        </p>
+        <ol>
+          <li>Η εταιρεία παρέχει ρητά 2ετή εγγύηση και συμβόλαια προληπτικής συντήρησης, άρα οι δραστηριότητες μετά την παράδοση αποτελούν ενεργό μέρος των απαιτήσεων πελατών και των συμβατικών της υποχρεώσεων (<strong>Παρ. 8.5.5</strong>).</li>
+          <li>Ακόμη και για τη διαχείριση στο τέλος του κύκλου ζωής (ΑΗΗΕ) ή τους περιοδικούς ελέγχους διαρροών <em>F-gases</em>, η <strong>Παρ. 8.5.5</strong> υποχρεώνει τον Οργανισμό να καθορίζει την έκταση των δραστηριοτήτων μετά την παράδοση λαμβάνοντας υπόψη τις <strong>νομοθετικές και κανονιστικές απαιτήσεις</strong>, τις <strong>πιθανές ανεπιθύμητες συνέπειες</strong>, τη <strong>φύση/χρήση/διάρκεια ζωής</strong> των προϊόντων, τις <strong>απαιτήσεις πελατών</strong> και την <strong>ανατροφοδότησή</strong> τους — παρέχοντας τουλάχιστον τις απαιτούμενες πληροφορίες/οδηγίες χρήσης, συντήρησης και ασφαλούς διάθεσης στον πελάτη (<strong>Παρ. 8.2.1 α</strong>).</li>
+        </ol>
+        <p>
+          <strong>Αντικειμενικές αποδείξεις που θα ζητήσουμε:</strong>
+        </p>
+        <ul>
+          <li>Συμβάσεις πώλησης, όρους εγγύησης και συμβόλαια προληπτικής συντήρησης (SLAs &amp; χρόνοι απόκρισης).</li>
+          <li>Οδηγίες χρήσης &amp; συντήρησης που παραδίδονται στον πελάτη (αν περιλαμβάνουν ενημέρωση για υποχρεωτικούς ελέγχους διαρροών <em>F-gases</em> και διαδικασία απόσυρσης/ανακύκλωσης ΑΗΗΕ).</li>
+          <li>Δελτία τεχνικής υποστήριξης (<em>Service reports</em>) και αρχεία διαχείρισης βλαβών εντός εγγύησης.</li>
+        </ul>
+        <p>
+          <strong>(β) Έλεγχος εξωτερικών συνεργείων ψυκτικών (Παρ. 8.4 &amp; 7.2):</strong><br>
+          Επειδή η εταιρεία αναθέτει εξωτερικά μέρος της τεχνικής υποστήριξης (υπηρεσία που παρέχεται απευθείας στον πελάτη για λογαριασμό του Οργανισμού — <strong>Παρ. 8.4.1 β</strong>), δεν αρκεί να τηρεί μόνο τα τιμολόγια πληρωμής. Ο επιθεωρητής θα ζητήσει να ελέγξει:
+        </p>
+        <ol>
+          <li><strong>Κριτήρια επιλογής, αξιολόγησης &amp; επαναξιολόγησης (Παρ. 8.4.1):</strong> Πώς αξιολογήθηκαν τα εξωτερικά συνεργεία πριν αναλάβουν έργο και πώς παρακολουθείται η απόδοσή τους (π.χ. ποσοστό επαναλαμβανόμενων βλαβών, χρόνος απόκρισης).</li>
+          <li><strong>Νόμιμες άδειες &amp; ικανότητα (Παρ. 8.4.2, 8.4.3 γ &amp; 7.2):</strong> Αποδείξεις ότι οι εξωτερικοί τεχνικοί διαθέτουν τις απαιτούμενες νόμιμες άδειες ψυκτικών και πιστοποίηση διαχείρισης <em>F-gases</em>.</li>
+          <li><strong>Κοινοποίηση απαιτήσεων &amp; έλεγχος αποτελέσματος (Παρ. 8.4.3 &amp; 8.6):</strong> Πώς ενημερώνονται τα εξωτερικά συνεργεία για τις προδιαγραφές/οδηγίες του κατασκευαστή και πώς επαληθεύεται η εργασία τους (π.χ. υπογεγραμμένα δελτία τεχνικής επέμβασης).</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ΑΠΑΝΤΗΣΗ ΠΕΡΙΣΤΑΤΙΚΟΥ 2 -->
+    <div class="case-block">
+      <h3>Περιστατικό 2 — Μη Συμμορφούμενες Εκροές &amp; Πρόωρη Αποδέσμευση Παρτίδας</h3>
+      <div class="scenario-recap">
+        <strong>Σύνοψη ευρήματος:</strong> Παλέτα 400 ελαττωματικών εξαρτημάτων στον διάδρομο φόρτωσης μόνο με χειρόγραφο <em>post-it</em> • Η παρτίδα #412 φορτώθηκε και παραδόθηκε λόγω πίεσης χρόνου χωρίς υπογεγραμμένη έγκριση αποδέσμευσης και με απλό «✓» αντί αριθμητικών μετρήσεων.
+      </div>
+      <div class="answer-box">
+        <span class="clause-tag">ISO 9001:2026 • Παρ. 8.7.1, 8.5.2 &amp; 8.6</span>
+        <h4>✅ Προτεινόμενη Απάντηση &amp; Τεκμηρίωση</h4>
+        <p>
+          Προκύπτουν <strong>3 διακριτές Μη Συμμορφώσεις</strong>:
+        </p>
+        <ol>
+          <li><strong>Μη Συμμόρφωση 1 — Ανεπαρκής έλεγχος και διαχωρισμός μη συμμορφούμενων εκροών (Παρ. 8.7.1 &amp; 8.5.2):</strong> Η παλέτα με τα 400 εξαρτήματα που παρουσιάζουν πρόβλημα στο σπείρωμα βρίσκεται σε κοινό χώρο (διάδρομος φόρτωσης) με ένα πρόχειρο χειρόγραφο <em>post-it</em> («Να το δει ο Κώστας»). Παραβιάζεται η <strong>Παρ. 8.7.1</strong> (δεν διασφαλίζεται η αποτροπή ακούσιας χρήσης ή φόρτωσης/παράδοσης, καθώς ένα <em>post-it</em> μπορεί εύκολα να ξεκολλήσει ή να αγνοηθεί) καθώς και η <strong>Παρ. 8.5.2</strong> (ελλιπής ταυτοποίηση της κατάστασης ελέγχου του προϊόντος).</li>
+          <li><strong>Μη Συμμόρφωση 2 — Αποδέσμευση προϊόντος στον πελάτη πριν την ολοκλήρωση των προγραμματισμένων επαληθεύσεων / χωρίς έγκριση (Παρ. 8.6, 2ο εδάφιο):</strong> Η παρτίδα #412 φορτώθηκε και παραδόθηκε στον πελάτη λόγω πίεσης χρόνου (για να προλάβει το πλοίο) χωρίς να έχει ολοκληρωθεί η επίσημη διαδικασία αποδέσμευσης και χωρίς έγκριση παρέκκλισης (<em>concession</em>) από αρμόδια αρχή (και τον πελάτη, όπου απαιτείται).</li>
+          <li><strong>Μη Συμμόρφωση 3 — Έλλειψη υποχρεωτικών τεκμηριωμένων πληροφοριών αποδέσμευσης (Παρ. 8.6 α &amp; β):</strong> Τα Δελτία Τελικού Ελέγχου δεν περιέχουν αντικειμενικά αποδεικτικά στοιχεία συμμόρφωσης με τα κριτήρια αποδοχής (<strong>Παρ. 8.6 α</strong> — το απλό «✓» αντί αριθμητικών μετρήσεων έναντι ανοχών σχεδίου και η «προφορική» μέτρηση δεν τεκμηριώνουν συμμόρφωση), ενώ απουσιάζει παντελώς η <strong>ιχνηλασιμότητα στο πρόσωπο που ενέκρινε την αποδέσμευση</strong> (<strong>Παρ. 8.6 β</strong> — κενό πεδίο έγκρισης).</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ΑΠΑΝΤΗΣΗ ΠΕΡΙΣΤΑΤΙΚΟΥ 3 -->
+    <div class="case-block">
+      <h3>Περιστατικό 3 — Διαχείριση Μη Συμμορφώσεων &amp; Διορθωτικών Ενεργειών (3PL Logistics)</h3>
+      <div class="scenario-recap">
+        <strong>Σύνοψη ευρήματος:</strong> 3 σοβαρά παράπονα πελατών για λάθος <em>picking</em> αποδίδονται μόνιμα σε «απροσεξία υπαλλήλου», αντιμετωπίζονται μόνο με σύσταση/επανεκπαίδευση, κλείνουν την αμέσως επόμενη ημέρα και ελέγχονται μόνο στη συγκεκριμένη βάρδια.
+      </div>
+      <div class="answer-box">
+        <span class="clause-tag">ISO 9001:2026 • Παρ. 10.2.1 (β, γ, ε) &amp; Παρ. 8.5.1 (ζ)</span>
+        <h4>✅ Προτεινόμενη Απάντηση &amp; Τεκμηρίωση</h4>
+        <p>
+          Εντοπίζονται <strong>4 διακριτές συστημικές αστοχίες (Μη Συμμορφώσεις)</strong>:
+        </p>
+        <ol>
+          <li><strong>Επιφανειακή Ανάλυση Ριζικής Αιτίας / Root Cause Analysis (Παρ. 10.2.1 β.2):</strong> Και στις 3 περιπτώσεις ο Οργανισμός σταματά στο σύμπτωμα / «εύκολη» απόδοση ευθύνης (<em>«Απροσεξία και βιασύνη του υπαλλήλου»</em>), χωρίς να διερευνήσει τις πραγματικές συστημικές αιτίες στη διεργασία <em>picking</em> (π.χ. κακή σήμανση θέσεων αποθήκης, όμοιοι κωδικοί δίπλα-δίπλα, έλλειψη συστήματος επαλήθευσης κωδικών, υπερβολικός φόρτος εργασίας).</li>
+          <li><strong>Απουσία ελέγχου οριζόντιας εξάπλωσης — «Εμφανιστεί αλλού» (Παρ. 10.2.1 β.3):</strong> Ο έλεγχος περιορίστηκε αποκλειστικά στη βάρδια όπου σημειώθηκε το παράπονο, χωρίς να εξεταστεί αν το ίδιο πρόβλημα ή ο ίδιος κίνδυνος υφίσταται στις υπόλοιπες βάρδιες ή ζώνες της αποθήκης.</li>
+          <li><strong>Αναποτελεσματικές διορθωτικές ενέργειες &amp; έλλειψη μηχανισμών πρόληψης ανθρώπινου λάθους (Παρ. 10.2.1 γ &amp; Παρ. 8.5.1 ζ):</strong> Η «αυστηρή σύσταση» και η επανάληψη της ίδιας εκπαίδευσης αποδεικνύονται στην πράξη αναποτελεσματικές (το ίδιο σφάλμα επαναλήφθηκε 3 φορές), ενώ δεν εξετάστηκε η εφαρμογή πρακτικών ενεργειών πρόληψης ανθρώπινου λάθους (<strong>Παρ. 8.5.1 ζ</strong>, π.χ. <em>Poka-Yoke</em>, σάρωση γραμμωτού κώδικα, διπλός έλεγχος σε κρίσιμους κωδικούς).</li>
+          <li><strong>Τυπικό κλείσιμο χωρίς πραγματική ανασκόπηση αποτελεσματικότητας (Παρ. 10.2.1 δ):</strong> Το κλείσιμο των καρτελών την <strong>αμέσως επόμενη ημέρα</strong> από την επανεκπαίδευση αποδεικνύει ότι δεν υπήρξε πραγματική παρακολούθηση δεδομένων σε βάθος χρόνου για να επαληθευτεί ότι τα λάθη <em>picking</em> όντως εξαλείφθηκαν.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn-print" onclick="window.print()">
+        🖨️ Εκτύπωση &amp; Αποθήκευση Απαντήσεων (PDF)
+      </button>
+    </div>
+  </div>
+  <footer>
+    Σεμινάριο Επιθεωρητών Συστημάτων Διαχείρισης Ποιότητας ISO 9001:2026 • TOTAL CERT
+  </footer>
+</div>
+<script>
+  // 1. Αποκλεισμός δεξιού κλικ
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+  });
+  // 2. Αποκλεισμός copy / cut
+  document.addEventListener('copy', function(e) {
+    e.preventDefault();
+  });
+  document.addEventListener('cut', function(e) {
+    e.preventDefault();
+  });
+  // 3. Αποκλεισμός συντομεύσεων αντιγραφής, αποθήκευσης και προβολής κώδικα
+  document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey || e.metaKey) {
+      const key = e.key.toLowerCase();
+      if (['u', 's', 'c', 'x', 'a'].includes(key)) {
+        e.preventDefault();
+      }
+    }
+    if (e.key === 'F12') {
+      e.preventDefault();
+    }
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+    }
+  });
+</script>
+</body>
+</html>
