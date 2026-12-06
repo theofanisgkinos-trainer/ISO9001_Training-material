@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOTAL CERT_Εκπαίδευση Επιθεωρητών ISO 9001:2026_Βελτίωση & RCA</title>
+<style>
+  :root {
+    --tc-navy: #1b365d;
+    --tc-blue: #0088ce;
+    --tc-blue-light: #e6f4fb;
+    --tc-bg: #f4f7fa;
+    --tc-text: #1e293b;
+    --tc-muted: #64748b;
+    --tc-border: #cbd5e1;
+    --tc-success: #16a34a;
+    --tc-success-bg: #dcfce7;
+    --tc-danger: #dc2626;
+    --tc-danger-bg: #fee2e2;
+    --tc-warn: #d97706;
+    --sidebar-w: 285px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--tc-bg);
+    color: var(--tc-text);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+-webkit-user-select: none;
+    user-select: none;
+  }
+
+  /* SIDEBAR */
+  #sidebar {
+    width: var(--sidebar-w);
+    background: var(--tc-navy);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.3s ease;
+    flex-shrink: 0;
+    z-index: 100;
+  }
+  #sidebar.collapsed { margin-left: calc(var(--sidebar-w) * -1); }
+
+  .sidebar-header {
+    background: #fff;
+    padding: 16px 14px 12px;
+    border-bottom: 4px solid var(--tc-blue);
+    text-align: center;
+  }
+  .sidebar-logo svg { max-width: 190px; height: auto; display: block; margin: 0 auto 6px; }
+  .course-badge {
+    background: var(--tc-navy);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 8px;
+    border-radius: 6px;
+    margin-top: 4px;
+  }
+  .course-meta {
+    color: var(--tc-blue);
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-top: 5px;
+    }
+
+  .nav-list { list-style: none; overflow-y: auto; flex: 1; padding: 10px; }
+  .nav-item {
+    padding: 9px 11px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #cbd5e1;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .nav-item.active { background: var(--tc-blue); color: #fff; font-weight: 600; }
+  .nav-num {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-item.active .nav-num { background: #fff; color: var(--tc-navy); }
+  /* MAIN AREA & TOPBAR */
+  #main-wrapper { flex: 1; display: flex; flex-direction: column; min-width: 0; height: 100vh; }
+  .topbar {
+    background: #fff;
+    height: 58px;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--tc-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .topbar-left, .nav-controls { display: flex; align-items: center; gap: 10px; }
+  .btn-toggle-sidebar {
+    background: var(--tc-navy);
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-toggle-sidebar:hover { background: var(--tc-blue); }
+  .btn-nav {
+    background: var(--tc-bg);
+    color: var(--tc-navy);
+    border: 1px solid var(--tc-border);
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-nav:hover:not(:disabled) { background: var(--tc-blue); color: #fff; border-color: var(--tc-blue); }
+  .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+  .slide-counter { font-size: 14px; font-weight: 700; color: var(--tc-navy); min-width: 60px; text-align: center; }
+  .topbar-tag {
+    background: var(--tc-blue-light);
+    color: var(--tc-navy);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  /* SLIDES & CARDS */
+  #slides-container { flex: 1; overflow-y: auto; padding: 26px 34px 48px; }
+  .slide { display: none; max-width: 1160px; margin: 0 auto; animation: fadeIn 0.25s ease; }
+  .slide.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .slide-header { margin-bottom: 20px; border-left: 6px solid var(--tc-blue); padding-left: 15px; }
+  .slide-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--tc-blue); margin-bottom: 3px; }
+  .slide-title { font-size: 25px; font-weight: 800; color: var(--tc-navy); }
+  .slide-subtitle { font-size: 14.5px; color: var(--tc-muted); margin-top: 4px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 3px 10px rgba(27,54,93,0.06);
+    border: 1px solid #e2e8f0;
+  }
+  .card h3 { color: var(--tc-navy); font-size: 16.5px; margin-bottom: 10px; border-bottom: 2px solid var(--tc-blue-light); padding-bottom: 7px; }
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 7px; font-size: 14px; line-height: 1.48; }
+
+  .banner-light {
+    background: var(--tc-blue-light);
+    color: var(--tc-navy);
+    padding: 15px 18px;
+    border-radius: 10px;
+    border-left: 5px solid var(--tc-blue);
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .hero-box {
+    background: linear-gradient(135deg, var(--tc-navy) 0%, #0f2342 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 44px 40px;
+    margin-top: 14px;
+  }
+  .hero-pill { display: inline-block; background: var(--tc-blue); padding: 5px 13px; border-radius: 20px; font-size: 12.5px; font-weight: 700; margin-bottom: 16px; }
+  .hero-title { font-size: 34px; font-weight: 800; line-height: 1.2; margin-bottom: 14px; }
+  .hero-sub { font-size: 17px; color: #cbd5e1; line-height: 1.5; margin-bottom: 26px; }
+  .hero-footer { display: flex; flex-wrap: wrap; gap: 16px; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 18px; font-size: 14px; }
+
+  /* TABLES, SVG FISHBONE & REVEALS */
+  table.tc-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; }
+  table.tc-table th { background: var(--tc-navy); color: #fff; text-align: left; padding: 11px 14px; font-size: 13.5px; }
+  table.tc-table td { padding: 10px 14px; border-bottom: 1px solid #e2e8f0; font-size: 13.5px; vertical-align: top; }
+  table.tc-table tr:nth-child(even) td { background: #f8fafc; }
+
+  .fishbone-wrapper { background: #fff; border-radius: 12px; padding: 14px; border: 1px solid #cbd5e1; margin-bottom: 16px; }
+  .fishbone-svg { width: 100%; height: auto; display: block; }
+  .bone-group { cursor: pointer; transition: opacity 0.2s; }
+  .bone-group.dimmed { opacity: 0.35; }
+    .bone-group.highlighted rect { fill: #0088ce; stroke: #1b365d; stroke-width: 2.5; }
+  .pillar-details { margin-top: 8px; }
+  .pillar-card { display: none; background: #fff; border: 1px solid #cbd5e1; border-left: 6px solid var(--tc-blue); border-radius: 10px; padding: 16px 20px; font-size: 14.5px; line-height: 1.5; box-shadow: 0 4px 12px rgba(0,0,0,0.06); }
+  .pillar-card.active-card { display: block; animation: fadeIn 0.25s ease; }
+  .pillar-placeholder { background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 10px; padding: 14px; text-align: center; color: var(--tc-muted); font-size: 14px; }
+ border-radius: 9px; padding: 13px 15px; font-size: 13.5px; line-height: 1.45; }
+  .pillar-card.active-card { border-left-color: var(--tc-warn); background: #fffbeb; }
+  .pillar-card h4 { color: var(--tc-navy); font-size: 14.5px; margin-bottom: 5px; }
+
+  .excl-item { background: #fff; border: 1px solid #cbd5e1; border-radius: 9px; padding: 13px 16px; margin-bottom: 10px; cursor: pointer; }
+  .excl-header { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--tc-navy); font-size: 14.5px; }
+  .excl-badge { font-size: 11.5px; padding: 3px 9px; border-radius: 20px; background: #e2e8f0; color: #475569; font-weight: 700; }
+  .excl-item.excluded { border-left: 5px solid var(--tc-danger); background: #fffafa; }
+  .excl-item.excluded .excl-badge { background: var(--tc-danger-bg); color: var(--tc-danger); }
+  .excl-body { display: none; margin-top: 9px; padding-top: 9px; border-top: 1px dashed #cbd5e1; font-size: 13.5px; line-height: 1.48; }
+  .excl-item.excluded .excl-body { display: block; }
+
+  .culprit-box { background: var(--tc-success-bg); border: 2px solid var(--tc-success); border-radius: 10px; padding: 16px 20px; margin-top: 14px; }
+  .culprit-box h3 { color: #14532d; margin-bottom: 6px; font-size: 16.5px; }
+
+  .btn-reveal { background: var(--tc-blue); color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 13.5px; cursor: pointer; margin-bottom: 12px; }
+  .btn-reveal:hover { background: var(--tc-navy); }
+  .hidden-content { display: none; }
+  .hidden-content.shown { display: block; animation: fadeIn 0.25s ease; }
+
+  /* PROJECTOR / CLASSROOM READABILITY BOOST (SCREEN ONLY) */
+  @media screen {
+    .slide { max-width: 1380px; }
+    .slide-kicker { font-size: 14px; }
+    .slide-title { font-size: 31px; }
+    .slide-subtitle { font-size: 17.5px; }
+    .card { padding: 22px 26px; }
+    .card h3 { font-size: 20px; margin-bottom: 12px; }
+    .card li { font-size: 17.5px; line-height: 1.55; margin-bottom: 10px; }
+    .banner-light { font-size: 17px; line-height: 1.55; padding: 18px 22px; }
+    table.tc-table th { font-size: 16.5px; padding: 13px 16px; }
+    table.tc-table td { font-size: 16.5px; padding: 12px 16px; line-height: 1.45; }
+    .pillar-card { font-size: 17px; line-height: 1.55; padding: 18px 22px; }
+    .pillar-card h4 { font-size: 19px; }
+    .excl-header { font-size: 17.5px; }
+    .excl-body { font-size: 16.5px; line-height: 1.55; }
+    .culprit-box h3 { font-size: 20px; }
+    .culprit-box p { font-size: 17px !important; line-height: 1.55; }
+    .btn-reveal { font-size: 16px; padding: 11px 20px; }
+    .hero-title { font-size: 40px; }
+    .hero-sub { font-size: 20px; }
+    .hero-footer { font-size: 16px; }
+  }
+
+
+  /* PRINT / PDF STYLES (A4 LANDSCAPE) */
+  .btn-print {
+    background: var(--tc-navy);
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 8px;
+  }
+  .btn-print:hover { background: var(--tc-blue); }
+  .print-header { display: none; }
+
+  @page {
+    size: A4 landscape;
+    margin: 12mm 14mm 14mm 14mm;
+    @bottom-left {
+      content: "TOTAL CERT • Εκπαίδευση Επιθεωρητών ISO 9001:2026 (Έκδοση 1.0)";
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 9pt;
+      color: #64748b;
+    }
+    @bottom-right {
+      content: "Σελίδα " counter(page) " από " counter(pages);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 9pt;
+      font-weight: bold;
+      color: #1b365d;
+    }
+  }
+
+    @media print {
+    html, body {
+      display: block !important;
+      height: auto !important;
+      overflow: visible !important;
+      background: #fff !important;
+      width: 100% !important;
+    }
+    #sidebar, .topbar, .btn-reveal { display: none !important; }
+    #main-wrapper, #slides-container {
+      display: block !important;
+      height: auto !important;
+      overflow: visible !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: 100% !important;
+    }
+    .slide {
+      display: block !important;
+      position: relative !important;
+      opacity: 1 !important;
+      transform: none !important;
+      animation: none !important;
+      page-break-after: always !important;
+      break-after: page !important;
+      max-width: 100% !important;
+      padding: 4px 0 !important;
+    }
+    .slide:last-child { page-break-after: auto !important; break-after: auto !important; }
+    .print-header {
+      display: flex !important;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #0088ce;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      color: #1b365d;
+      font-weight: 700;
+    }
+    .pillar-card, .excl-body, .hidden-content { display: block !important; }
+    .pillar-details { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .pillar-card { padding: 8px 10px; font-size: 11.5px; }
+    .fishbone-wrapper { padding: 6px; margin-bottom: 8px; }
+    .fishbone-svg { max-height: 190px; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+
+
+
+  @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } #sidebar { position: fixed; height: 100%; } }
+</style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <img src="logo-totalcert.jpg" alt="TOTAL CERT" style="max-width: 195px; height: auto; display: block; margin: 0 auto 8px;">
+
+      </div>
+      <div class="course-badge">Εκπαίδευση Επιθεωρητών ISO 9001</div>
+      <div class="course-meta">Εκπαιδευτικό υλικό<br>Έκδοση 1.0 / Ιανουάριος 2027</div>
+    </div>
+
+    <ul class="nav-list" id="nav-list">
+      <li class="nav-item active" onclick="goToSlide(0)"><span class="nav-num">1</span>Εισαγωγή Ενότητας</li>
+      <li class="nav-item" onclick="goToSlide(1)"><span class="nav-num">2</span>Διάγραμμα Ψαροκόκκαλου (Ishikawa)</li>
+      <li class="nav-item" onclick="goToSlide(2)"><span class="nav-num">3</span>Τα 7 Βασικά Εργαλεία Ποιότητας</li>
+      <li class="nav-item" onclick="goToSlide(3)"><span class="nav-num">4</span>Δομή &amp; Πυλώνες Ανάλυσης (6M/5P/4S)</li>
+      <li class="nav-item" onclick="goToSlide(4)"><span class="nav-num">5</span>Ο Πυλώνας «Surroundings» στο 4S</li>
+      <li class="nav-item" onclick="goToSlide(5)"><span class="nav-num">6</span>Case Study 1: Βιομηχανία (6M)</li>
+      <li class="nav-item" onclick="goToSlide(6)"><span class="nav-num">7</span>Case Study 1: Αποκλεισμός Αιτιών</li>
+      <li class="nav-item" onclick="goToSlide(7)"><span class="nav-num">8</span>Case Study 2: Ζυμαρικά (5P)</li>
+      <li class="nav-item" onclick="goToSlide(8)"><span class="nav-num">9</span>Case Study 3: Delta College (4S)</li>
+      <li class="nav-item" onclick="goToSlide(9)"><span class="nav-num">10</span>Case Study 3: Αποκλεισμός &amp; 5 Γιατί</li>
+      <li class="nav-item" onclick="goToSlide(10)"><span class="nav-num">11</span>Case Study 4: Φορέας Πιστοποίησης</li>
+    </ul>
+  </aside>
+
+  <!-- MAIN WRAPPER -->
+  <div id="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-toggle-sidebar" onclick="toggleSidebar()" title="Εμφάνιση/Απόκρυψη Μενού">☰ Μενού</button>
+        <div class="nav-controls">
+          <button class="btn-nav" id="btn-prev" onclick="changeSlide(-1)">◀ Προηγούμενο</button>
+          <span class="slide-counter" id="slide-counter">1 / 11</span>
+          <button class="btn-nav" id="btn-next" onclick="changeSlide(1)">Επόμενο ▶</button>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-tag">ISO 9001:2026</span>
+        <span>Συμπληρωματικό Υλικό – Βελτίωση &amp; RCA</span>
+<button class="btn-print" onclick="window.print()" title="Εκτύπωση ή Αποθήκευση σε PDF (Landscape)">🖨️ Εκτύπωση / PDF</button>
+      </div>
+    </header>
+
+    <main id="slides-container">
+      <!-- SLIDE 1 -->
+      <section class="slide active">
+        <div class="hero-box">
+          <span class="hero-pill">ΕΚΠΑΙΔΕΥΣΗ ΕΠΙΘΕΩΡΗΤΩΝ ISO 9001:2026</span>
+          <h1 class="hero-title">Μεθοδολογίες Ανάλυσης Ριζικής Αιτίας (RCA) &amp; Διάγραμμα Ψαροκόκκαλου</h1>
+          <p class="hero-sub">Πώς αξιολογεί ο Επιθεωρητής την αποτελεσματικότητα των Διορθωτικών Ενεργειών (Παράγραφος 10.2 του ISO 9001:2026) μέσω δομημένης διερεύνησης αιτιών.</p>
+          <div class="hero-footer">
+            
+            <span>📒 <strong>Συμπληρωματικό Υλικό:</strong> Βελτίωση &amp; RCA</span>
+            <span>🏢 <strong>TOTAL CERT</strong> – Professional Certification</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Θεωρητικό Υπόβαθρο</div>
+          <h2 class="slide-title">Το Διάγραμμα Ψαροκόκκαλου (Ishikawa / Fishbone Diagram)</h2>
+          <p class="slide-subtitle">Ιστορική Αναδρομή, Φιλοσοφία &amp; Μεθοδολογία Ανάλυσης</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>🏛️ Γέννηση &amp; Ιστορία</h3>
+            <ul>
+              <li>Αναπτύχθηκε το <strong>1943</strong> από τον Καθηγητή <strong>Kaoru Ishikawa</strong> στο Πανεπιστήμιο του Τόκιο.</li>
+              <li>Καθιερώθηκε διεθνώς ως ένα από τα <strong>7 Βασικά Εργαλεία Ποιότητας (7 BQ Tools)</strong>.</li>
+              <li>Γνωστό και ως <strong>«Διάγραμμα Ψαροκόκκαλο» (Fishbone)</strong> λόγω του σχήματός του.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🎯 Σκοπός &amp; Χρήση</h3>
+            <ul>
+              <li>Ποιοτική, οπτική χαρτογράφηση των πιθανών αιτιών που οδηγούν σε ένα συγκεκριμένο αποτέλεσμα/σύμπτωμα.</li>
+              <li>Μετάβαση από την <em>«επιφανειακή ερμηνεία»</em> στη δομημένη αναζήτηση της <strong>αιτίας δημιουργίας (Root Cause of Generation)</strong>.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🐟 Η Μεθοδολογία στην Πράξη</h3>
+            <ul>
+              <li><strong>Το Κεφάλι:</strong> Ορίζεται με σαφήνεια το πρόβλημα (Σύμπτωμα / Μη Συμμόρφωση).</li>
+              <li><strong>Τα Κόκκαλα:</strong> Αντιπροσωπεύουν τις κύριες κατηγορίες/πυλώνες πιθανών αιτιών (Frameworks).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="banner-light" style="margin-top: 18px;">
+          <strong>💡 Σύνδεση με ISO 9001:2026 (Παρ. 10.2.1):</strong> Ο Οργανισμός οφείλει να αναλύει τη μη συμμόρφωση, να προσδιορίζει τις αιτίες της και να διατηρεί <strong>τεκμηριωμένες πληροφορίες διαθέσιμες ως αποδεικτικά στοιχεία</strong> για τη φύση των μη συμμορφώσεων και τα αποτελέσματα κάθε διορθωτικής ενέργειας.
+        </div>
+      </section>
+
+      <!-- SLIDE 3 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Εργαλειοθήκη Ποιότητας</div>
+          <h2 class="slide-title">Τα 7 Βασικά Εργαλεία Ποιότητας (7 Basic Quality Tools)</h2>
+          <p class="slide-subtitle">Το 90–95% των προβλημάτων ποιότητας αντιμετωπίζεται αποτελεσματικά με αυτά τα 7 θεμελιώδη εργαλεία.</p>
+        </div>
+        <table class="tc-table">
+          <thead>
+            <tr>
+              <th style="width:45px;">#</th>
+              <th style="width:240px;">Εργαλείο</th>
+              <th style="width:310px;">Σκοπός</th>
+              <th>Παράδειγμα Εφαρμογής</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td><strong>Check Sheet</strong> (Φύλλο Ελέγχου)</td><td>Συστηματική συλλογή δεδομένων.</td><td>Ελαττώματα ανά βάρδια / Παράπονα πελατών ανά ημέρα.</td></tr>
+            <tr><td><strong>2</strong></td><td><strong>Flowchart</strong> (Διάγραμμα Ροής)</td><td>Απεικόνιση και κατανόηση της ροής μιας διεργασίας.</td><td>Εντοπισμός σημείων συμφόρησης (bottlenecks) &amp; κινδύνων.</td></tr>
+            <tr><td><strong>3</strong></td><td><strong>Pareto Chart</strong> (Διάγραμμα Pareto)</td><td>Ιεράρχηση προβλημάτων σύμφωνα με την αρχή 80/20.</td><td>Απαντά: <em>Ποια λίγα προβλήματα προκαλούν τις περισσότερες επιπτώσεις;</em></td></tr>
+            <tr><td><strong>4</strong></td><td><strong>Ishikawa / Fishbone</strong></td><td>Αναγνώριση πιθανών αιτιών ενός προβλήματος.</td><td>Απαντά: <em>Γιατί συνέβη το πρόβλημα;</em></td></tr>
+            <tr><td><strong>5</strong></td><td><strong>Scatter Diagram</strong> (Διασποράς)</td><td>Διερεύνηση σχέσης μεταξύ δύο μεταβλητών.</td><td>Ώρες εκπαίδευσης ↔ Σφάλματα / Θερμοκρασία ↔ Απορρίψεις.</td></tr>
+            <tr><td><strong>6</strong></td><td><strong>Histogram</strong> (Ιστόγραμμα)</td><td>Απεικόνιση της κατανομής των δεδομένων.</td><td>Βάρος συσκευασιών / Χρόνος παράδοσης παραγγελιών.</td></tr>
+            <tr><td><strong>7</strong></td><td><strong>Control Chart</strong> (Ελέγχου)</td><td>Παρακολούθηση μιας διεργασίας στον χρόνο.</td><td>Διακρίνει αν μια διεργασία είναι στατιστικά υπό έλεγχο ή εκτός.</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <!-- SLIDE 4 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Μεθοδολογία Κατηγοριοποίησης</div>
+          <h2 class="slide-title">Δομή &amp; Πυλώνες Ανάλυσης (Frameworks)</h2>
+          <p class="slide-subtitle">Η φύση της διεργασίας καθορίζει τις κατηγορίες αιτιών</p>
+        </div>
+        <div class="banner-light">
+          <strong>Κριτήριο Επιλογής &amp; Ευελιξία (Flexibility):</strong> Τα frameworks δεν είναι νομοθεσία. Είναι οδηγοί σκέψης. Επιτρέπεται η προσθήκη, αφαίρεση ή τροποποίηση πυλώνων ώστε να ταιριάζουν απόλυτα στο πραγματικό σενάριο της επιθεωρούμενης διεργασίας.
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>🏭 6M – Βιομηχανία / Παραγωγή</h3>
+            <ul>
+              <li><strong>Manpower</strong> (Άνθρωποι)</li>
+              <li><strong>Machine</strong> (Μηχανήματα)</li>
+              <li><strong>Material</strong> (Υλικά / Πρώτες Ύλες)</li>
+              <li><strong>Method</strong> (Μέθοδοι / Διαδικασίες)</li>
+              <li><strong>Measurement</strong> (Μέτρηση / Έλεγχοι)</li>
+              <li><strong>Mother Nature</strong> (Περιβάλλον)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>📈 5P – Μάρκετινγκ / Πωλήσεις</h3>
+            <ul>
+              <li><strong>People</strong> (Άνθρωποι / Πελάτες)</li>
+              <li><strong>Product</strong> (Προϊόν / Χαρακτηριστικά)</li>
+              <li><strong>Process</strong> (Διαδικασία Πώλησης)</li>
+              <li><strong>Price</strong> (Τιμολογιακή Πολιτική)</li>
+              <li><strong>Promotion</strong> (Προώθηση / Διαφήμιση)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🏢 4S – Υπηρεσίες / Διοίκηση</h3>
+            <ul>
+              <li><strong>Surroundings</strong> (Περιβάλλον Λειτουργίας)</li>
+              <li><strong>Suppliers</strong> (Προμηθευτές / Συνεργάτες)</li>
+              <li><strong>Systems</strong> (Συστήματα / Λογισμικό)</li>
+              <li><strong>Skills</strong> (Δεξιότητες / Γνώση)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Εμβάθυνση στο 4S</div>
+          <h2 class="slide-title">Ο Πυλώνας «Surroundings» στο 4S Framework</h2>
+          <p class="slide-subtitle">Επιχειρησιακό περιβάλλον (operating environment) και όχι μόνο φυσικές εγκαταστάσεις</p>
+        </div>
+        <div class="banner-light">
+          <strong>Προσοχή για τον Επιθεωρητή:</strong> Στις υπηρεσίες και τη διοίκηση, ο πυλώνας «Surroundings» καλύπτει τόσο τις εσωτερικές συνθήκες εργασίας (Παρ. 7.1.4 του ISO 9001:2026) όσο και τις εξωτερικές συνθήκες λειτουργίας (Παρ. 4.1).
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>🏢 Εσωτερικοί Παράγοντες Εργασιακού Περιβάλλοντος</h3>
+            <ul>
+              <li>Θερμοκρασία &amp; Υγρασία χώρων</li>
+              <li>Φωτισμός &amp; Επίπεδα θορύβου</li>
+              <li>Εργονομία θέσεων εργασίας</li>
+              <li>Διαθεσιμότητα χώρου εργασίας &amp; διάταξη εγκαταστάσεων</li>
+              <li>Καθαριότητα &amp; συνθήκες υγιεινής</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>🌍 Εξωτερικοί &amp; Επιχειρησιακοί Παράγοντες</h3>
+            <ul>
+              <li>Εξωτερικές συνθήκες λειτουργίας &amp; αιχμές ζήτησης</li>
+              <li>Κυκλοφοριακές συνθήκες / δίκτυα μεταφορών</li>
+              <li>Ακραία καιρικά φαινόμενα</li>
+              <li>Νομοθετικές και κανονιστικές αλλαγές</li>
+              <li>Μεταβολές στις συνθήκες της αγοράς</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- SLIDE 6 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Case Study 1 • 6M Framework</div>
+          <h2 class="slide-title">🏭 Βιομηχανία Παραγωγής Πλαστικών Πωμάτων</h2>
+          <p class="slide-subtitle">Κάντε κλικ σε οποιοδήποτε κόκκαλο του διαγράμματος για να εστιάσετε στην αντίστοιχη κατηγορία αιτιών</p>
+        </div>
+
+        <div class="fishbone-wrapper">
+          <svg class="fishbone-svg" viewBox="0 0 980 280" xmlns="http://w3.org">
+            <!-- Spine & Tail -->
+            <polygon points="15,110 55,140 15,170" fill="#1b365d"/>
+            <line x1="55" y1="140" x2="730" y2="140" stroke="#1b365d" stroke-width="5"/>
+            <polygon points="722,131 742,140 722,149" fill="#0088ce"/>
+            <!-- Fish Head (Problem) -->
+            <path d="M745,75 Q880,75 965,140 Q880,205 745,205 Z" fill="#dc2626"/>
+            <text x="835" y="122" fill="#fff" font-size="11" font-weight="700" text-anchor="middle">ΠΡΟΒΛΗΜΑ / ΣΥΜΠΤΩΜΑ</text>
+            <text x="835" y="142" fill="#fff" font-size="12.5" font-weight="800" text-anchor="middle">15% Θραύση Πωμάτων</text>
+            <text x="835" y="160" fill="#fee2e2" font-size="11.5" text-anchor="middle">κατά την εμφιάλωση</text>
+            <text x="835" y="176" fill="#fee2e2" font-size="11.5" text-anchor="middle">στον πελάτη</text>
+
+            <!-- Top Bones -->
+            <g class="bone-group" onclick="highlightPillar(this, 'cs1-manpower')">
+              <line x1="160" y1="45" x2="225" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="85" y="12" width="150" height="34" rx="7" fill="#1b365d"/>
+              <text x="160" y="34" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Manpower (Άνθρωποι)</text>
+            </g>
+            <g class="bone-group" onclick="highlightPillar(this, 'cs1-machine')">
+              <line x1="380" y1="45" x2="445" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="300" y="12" width="160" height="34" rx="7" fill="#1b365d"/>
+              <text x="380" y="34" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Machine (Μηχανήματα)</text>
+            </g>
+            <g class="bone-group" onclick="highlightPillar(this, 'cs1-method')">
+              <line x1="600" y1="45" x2="665" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="525" y="12" width="150" height="34" rx="7" fill="#1b365d"/>
+              <text x="600" y="34" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Method (Μέθοδοι)</text>
+            </g>
+
+            <!-- Bottom Bones -->
+            <g class="bone-group" onclick="highlightPillar(this, 'cs1-material')">
+              <line x1="160" y1="235" x2="225" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="85" y="234" width="150" height="34" rx="7" fill="#1b365d"/>
+              <text x="160" y="256" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Material (Υλικά)</text>
+            </g>
+            <g class="bone-group" onclick="highlightPillar(this, 'cs1-measurement')">
+              <line x1="380" y1="235" x2="445" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="295" y="234" width="170" height="34" rx="7" fill="#1b365d"/>
+              <text x="380" y="256" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Measurement (Μέτρηση)</text>
+            </g>
+            <g class="bone-group" onclick="highlightPillar(this, 'cs1-nature')">
+              <line x1="600" y1="235" x2="665" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="510" y="234" width="180" height="34" rx="7" fill="#1b365d"/>
+              <text x="600" y="256" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Mother Nature (Περιβάλλον)</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="pillar-details">
+          <div class="pillar-card" id="cs1-manpower"><h4>👷 Manpower (Άνθρωποι)</h4>Ο χειριστής της μηχανής έγχυσης (injection molding) ήταν νέος και μόλις είχε περάσει σχετική εκπαίδευση.</div>
+          <div class="pillar-card" id="cs1-machine"><h4>⚙️ Machine (Μηχανήματα)</h4>Η θερμοκρασία του καλουπιού παρουσίαζε τυχαίες διακυμάνσεις ±20°C κατά τη διάρκεια της νυχτερινής βάρδιας.</div>
+          <div class="pillar-card" id="cs1-method"><h4>📋 Method (Μέθοδοι)</h4>Η Οδηγία Εργασίας προέβλεπε 50 τεμ./λεπτό, αλλά η Διοίκηση την αύξησε στα 70 για να προλάβει την παραγγελία χωρίς επανεξέταση.</div>
+          <div class="pillar-card" id="cs1-material"><h4>🧪 Material (Υλικά)</h4>Το πλαστικό πολυμερές (κόκκος) είχε χαμηλότερο δείκτη ροής (MFI) από τον προβλεπόμενο, κάνοντας το πώμα πιο εύθρυπτο.</div>
+          <div class="pillar-card" id="cs1-measurement"><h4>📏 Measurement (Μέτρηση)</h4>Ο ποιοτικός έλεγχος μετρούσε μόνο τις διαστάσεις (διάμετρο) και έβγαζε το πώμα «εντός προδιαγραφών», χωρίς έλεγχο ελαστικότητας.</div>
+          <div class="pillar-card" id="cs1-nature"><h4>🌦️ Mother Nature (Περιβάλλον)</h4>Υψηλή υγρασία στην αποθήκη πρώτων υλών, με αποτέλεσμα ο κόκκος να απορροφήσει υγρασία πριν μπει στο φούρνο (hydrolysis).</div>
+        </div>
+      </section>
+      <!-- SLIDE 7 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Case Study 1 • Διερεύνηση Βάσει Αποδείξεων</div>
+          <h2 class="slide-title">Η Τεχνική Ομάδα Εξετάζει τους 6 Πυλώνες Έναν προς Έναν</h2>
+          <p class="slide-subtitle">Κάντε κλικ σε κάθε πυλώνα για να επιβεβαιώσετε τον αποκλεισμό του βάσει αντικειμενικών αποδείξεων</p>
+        </div>
+
+        <div class="excl-item" onclick="toggleExclude(this)">
+          <div class="excl-header">
+            <span>1. Πυλώνας MOTHER NATURE (Περιβάλλον)</span>
+            <span class="excl-badge">Κλικ για έλεγχο</span>
+          </div>
+          <div class="excl-body">Η ομάδα έλεγξε τα logs των καταγραφικών υγρασίας της αποθήκης για την εβδομάδα παραγωγής. Η σχετική υγρασία ήταν σταθερά στο 40% (όριο ασφαλείας: &lt;60%). <strong>Συμπέρασμα:</strong> Ο παράγοντας περιβάλλον αποκλείεται.</div>
+        </div>
+
+        <div class="excl-item" onclick="toggleExclude(this)">
+          <div class="excl-header">
+            <span>2. Πυλώνας MANPOWER (Άνθρωποι)</span>
+            <span class="excl-badge">Κλικ για έλεγχο</span>
+          </div>
+          <div class="excl-body">Ελέγχθηκαν οι βάρδιες. Το σπάσιμο των πωμάτων συνέβη σε προϊόντα που παρήχθησαν τόσο από τον νέο χειριστή, όσο και από τον αρχαιότερο και πιο έμπειρο χειριστή της εταιρείας. <strong>Συμπέρασμα:</strong> Ο παράγοντας άνθρωπος αποκλείεται.</div>
+        </div>
+
+        <div class="excl-item" onclick="toggleExclude(this)">
+          <div class="excl-header">
+            <span>3. Πυλώνας MACHINE (Μηχανήματα)</span>
+            <span class="excl-badge">Κλικ για έλεγχο</span>
+          </div>
+          <div class="excl-body">Η ομάδα εξέτασε τα διαγράμματα θερμοκρασίας του καλουπιού της πρέσας και ήταν απόλυτα σταθερά. Επιπλέον, η ίδια αστοχία εμφανίστηκε και σε πώματα που παρήχθησαν από δεύτερη, ολοκαίνουργια μηχανή. <strong>Συμπέρασμα:</strong> Ο παράγοντας μηχάνημα αποκλείεται.</div>
+        </div>
+
+        <div class="excl-item" onclick="toggleExclude(this)">
+          <div class="excl-header">
+            <span>4. Πυλώνας METHOD (Μέθοδοι)</span>
+            <span class="excl-badge">Κλικ για έλεγχο</span>
+          </div>
+          <div class="excl-body">Έγινε δοκιμαστική παραγωγή επαναφέροντας την ταχύτητα στα αρχικά 50 τεμάχια/λεπτό (από 70). Τα πώματα συνέχισαν να σπάνε με το ίδιο ποσοστό στο εργοστάσιο του πελάτη. <strong>Συμπέρασμα:</strong> Ο παράγοντας μέθοδος αποκλείεται.</div>
+        </div>
+
+        <div class="excl-item" onclick="toggleExclude(this)">
+          <div class="excl-header">
+            <span>5. Πυλώνας MEASUREMENT (Μέτρηση)</span>
+            <span class="excl-badge">Κλικ για έλεγχο</span>
+          </div>
+          <div class="excl-body">Ελέγχθηκαν τα παχύμετρα του ποιοτικού ελέγχου. Ήταν όλα διακριβωμένα και εντός ισχύος. Οι γεωμετρικές διαστάσεις των πωμάτων ήταν 100% εντός των ορίων του σχεδίου. <strong>Συμπέρασμα:</strong> Ο παράγοντας μέτρηση αποκλείεται (ως προς την ορθότητα των υπαρχουσών μετρήσεων).</div>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleReveal('cs1-culprit')">🎯 Αποκάλυψη Τελικού «Ενόχου»</button>
+        <div id="cs1-culprit" class="hidden-content culprit-box">
+          <h3>🎯 Ο Τελικός «Ένοχος»: MATERIAL (Υλικό)</h3>
+          <p>Αφού αποκλείστηκαν οι 5 παράγοντες, η ομάδα έστειλε δείγμα του πλαστικού κόκκου για εργαστηριακή ανάλυση (MFI). Τα αποτελέσματα έδειξαν ότι η συγκεκριμένη παρτίδα της πρώτης ύλης είχε υποβαθμισμένη ελαστικότητα. <strong>Ερώτηση Επιθεωρητή (Παρ. 8.4 &amp; 10.2):</strong> Τι αλλάζει στον έλεγχο παραλαβής πρώτων υλών (CoA) και στην αξιολόγηση του προμηθευτή;</p>
+        </div>
+      </section>
+      <!-- SLIDE 8 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Case Study 2 • 5P Framework</div>
+          <h2 class="slide-title">🍝 Βιομηχανία Παραγωγής &amp; Εμπορίας Ζυμαρικών</h2>
+          <p class="slide-subtitle">Κάντε κλικ σε οποιοδήποτε κόκκαλο του 5P διαγράμματος για να εστιάσετε στους παράγοντες που επηρέασαν τις πωλήσεις</p>
+        </div>
+
+        <div class="fishbone-wrapper">
+          <svg class="fishbone-svg" viewBox="0 0 980 280" xmlns="http://w3.org">
+            <!-- Spine & Tail -->
+            <polygon points="15,110 55,140 15,170" fill="#1b365d"/>
+            <line x1="55" y1="140" x2="730" y2="140" stroke="#1b365d" stroke-width="5"/>
+            <polygon points="722,131 742,140 722,149" fill="#0088ce"/>
+            <!-- Fish Head (Problem) -->
+            <path d="M745,70 Q885,70 965,140 Q885,210 745,210 Z" fill="#dc2626"/>
+            <text x="835" y="114" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">ΑΠΟΚΛΙΣΗ BUDGET</text>
+            <text x="835" y="134" fill="#fff" font-size="12.5" font-weight="800" text-anchor="middle">-15% Πωλήσεις στο Q3</text>
+            <text x="835" y="153" fill="#fee2e2" font-size="11" text-anchor="middle">«Ζυμαρικά Χαμηλού</text>
+            <text x="835" y="169" fill="#fee2e2" font-size="11" text-anchor="middle">Γλυκαιμικού Δείκτη»</text>
+
+            <!-- Top 3 Bones -->
+            <g class="bone-group" onclick="highlightPillar(this, 'cs2-promotion')">
+              <line x1="160" y1="45" x2="225" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="80" y="12" width="160" height="34" rx="7" fill="#1b365d"/>
+              <text x="160" y="34" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Promotion (Προώθηση)</text>
+            </g>
+            <g class="bone-group" onclick="highlightPillar(this, 'cs2-process')">
+              <line x1="380" y1="45" x2="445" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="300" y="12" width="160" height="34" rx="7" fill="#1b365d"/>
+              <text x="380" y="34" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Process (Διαδικασία)</text>
+            </g>
+            <g class="bone-group" onclick="highlightPillar(this, 'cs2-price')">
+              <line x1="600" y1="45" x2="665" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="525" y="12" width="150" height="34" rx="7" fill="#1b365d"/>
+              <text x="600" y="34" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Price (Τιμολόγηση)</text>
+            </g>
+
+            <!-- Bottom 2 Bones -->
+            <g class="bone-group" onclick="highlightPillar(this, 'cs2-people')">
+              <line x1="250" y1="235" x2="315" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="165" y="234" width="170" height="34" rx="7" fill="#1b365d"/>
+              <text x="250" y="256" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">People (Άνθρωποι/Πελάτες)</text>
+            </g>
+            <g class="bone-group" onclick="highlightPillar(this, 'cs2-product')">
+              <line x1="500" y1="235" x2="565" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="420" y="234" width="160" height="34" rx="7" fill="#1b365d"/>
+              <text x="500" y="256" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Product (Προϊόν)</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="pillar-details">
+          <div class="pillar-card" id="cs2-promotion"><h4>📢 Promotion (Προώθηση)</h4>Τερματισμός TV καμπάνιας, μείωση digital marketing &amp; φυλλαδίων, μικρότερη προβολή στο ράφι.</div>
+          <div class="pillar-card" id="cs2-process"><h4>🔄 Process (Διαδικασία Πώλησης)</h4>Stock-outs, καθυστερήσεις παραγωγής, ERP planning errors, OTIF κάτω από στόχο.</div>
+          <div class="pillar-card" id="cs2-price"><h4>💶 Price (Τιμολογιακή Πολιτική)</h4>Αύξηση λιανικής τιμής λόγω πρώτων υλών, μείωση εκπτώσεων, μείωση τιμών από ανταγωνισμό.</div>
+          <div class="pillar-card" id="cs2-people"><h4>👥 People (Άνθρωποι / Πελάτες)</h4>Αλλαγή Key Account Manager, ανεπαρκές merchandising, χαμηλή επαναγορά, αρνητικά reviews.</div>
+          <div class="pillar-card" id="cs2-product"><h4>🍝 Product (Προϊόν / Χαρακτηριστικά)</h4>Αλλαγή συνταγής ή προμηθευτή α' ύλης, μεταβολή γεύσης/υφής, υποβάθμιση συσκευασίας.</div>
+        </div>
+      </section>
+      <!-- SLIDE 9 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Case Study 3 • 4S Framework (Υπηρεσίες Εκπαίδευσης)</div>
+          <h2 class="slide-title">🎓 «Delta College» – Υπηρεσίες Εκπαίδευσης</h2>
+          <p class="slide-subtitle">Κάντε κλικ σε οποιοδήποτε κόκκαλο του 4S διαγράμματος για να εξετάσετε τις πιθανές αιτίες κατάρρευσης της πλατφόρμας</p>
+        </div>
+
+        <div class="fishbone-wrapper">
+          <svg class="fishbone-svg" viewBox="0 0 980 280" xmlns="http://w3.org">
+            <!-- Spine & Tail -->
+            <polygon points="15,110 55,140 15,170" fill="#1b365d"/>
+            <line x1="55" y1="140" x2="730" y2="140" stroke="#1b365d" stroke-width="5"/>
+            <polygon points="722,131 742,140 722,149" fill="#0088ce"/>
+            <!-- Fish Head (Problem) -->
+            <path d="M745,70 Q885,70 965,140 Q885,210 745,210 Z" fill="#dc2626"/>
+            <text x="835" y="112" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">ΚΡΙΣΙΜΟ ΣΥΜΒΑΝ</text>
+            <text x="835" y="132" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">Κατάρρευση e-learning</text>
+            <text x="835" y="150" fill="#fee2e2" font-size="11" text-anchor="middle">για 4 ώρες στην εξέταση</text>
+            <text x="835" y="166" fill="#fee2e2" font-size="11" text-anchor="middle">(250 φοιτητές έχασαν γραπτά)</text>
+
+            <!-- Top 2 Bones -->
+            <g class="bone-group" onclick="highlightPillar(this, 'cs3-surroundings')">
+              <line x1="250" y1="45" x2="315" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="160" y="12" width="180" height="34" rx="7" fill="#1b365d"/>
+              <text x="250" y="34" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Surroundings (Περιβάλλον)</text>
+            </g>
+            <g class="bone-group" onclick="highlightPillar(this, 'cs3-systems')">
+              <line x1="510" y1="45" x2="575" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="425" y="12" width="170" height="34" rx="7" fill="#1b365d"/>
+              <text x="510" y="34" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Systems (Συστήματα)</text>
+            </g>
+
+            <!-- Bottom 2 Bones -->
+            <g class="bone-group" onclick="highlightPillar(this, 'cs3-suppliers')">
+              <line x1="250" y1="235" x2="315" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="165" y="234" width="170" height="34" rx="7" fill="#1b365d"/>
+              <text x="250" y="256" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Suppliers (Προμηθευτές)</text>
+            </g>
+            <g class="bone-group" onclick="highlightPillar(this, 'cs3-skills')">
+              <line x1="510" y1="235" x2="575" y2="140" stroke="#0088ce" stroke-width="3"/>
+              <rect x="425" y="234" width="170" height="34" rx="7" fill="#1b365d"/>
+              <text x="510" y="256" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Skills (Δεξιότητες)</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="pillar-details">
+          <div class="pillar-card" id="cs3-surroundings"><h4>🌡️ Surroundings (Περιβάλλον)</h4>Ακραίος καύσωνας (40°C) που πιθανόν επηρέασε τον κλιματισμό στο server room, προκαλώντας υπερθέρμανση.</div>
+          <div class="pillar-card" id="cs3-systems"><h4>💻 Systems (Συστήματα / Λογισμικό)</h4>Η βάση δεδομένων είχε εργοστασιακό όριο 200 ταυτόχρονων συνδέσεων. Στον 201ο φοιτητή το σύστημα μπλόκαρε.</div>
+          <div class="pillar-card" id="cs3-suppliers"><h4>🤝 Suppliers (Προμηθευτές)</h4>1) Δεν υπήρχε τεχνικός σε stand-by.<br>2) Το SLA προέβλεπε απόκριση 4 ωρών, καταστροφική για live εξετάσεις.</div>
+          <div class="pillar-card" id="cs3-skills"><h4>🧠 Skills (Δεξιότητες / Γνώση)</h4>1) Η Γραμματεία αγνοούσε τα τεχνικά όρια.<br>2) Ο τεχνικός IT έκανε λανθασμένα reboots επιδεινώνοντας το πρόβλημα.</div>
+        </div>
+      </section>
+      <!-- SLIDE 10 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Case Study 3 • Από το Εύρος στο Βάθος</div>
+          <h2 class="slide-title">«Delta College» – Αποκλεισμός Πυλώνων &amp; Τα 5 Γιατί (5 Whys)</h2>
+          <p class="slide-subtitle">Πώς το Ishikawa σπάει το «Blame Game» και τα 5 Γιατί κλειδώνουν τη συστημική ριζική αιτία</p>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3 style="color:var(--tc-navy); margin-bottom:10px; font-size:16px;">1️⃣ Βήμα-Βήμα Αποκλεισμός Πυλώνων</h3>
+            <div class="excl-item" onclick="toggleExclude(this)">
+              <div class="excl-header"><span>SURROUNDINGS (Περιβάλλον)</span><span class="excl-badge">Κλικ για έλεγχο</span></div>
+              <div class="excl-body">Τα logs του ψηφιακού θερμοστάτη έδειξαν σταθερή θερμοκρασία 25°C στο server room παρά τους 40°C έξω. <strong>Αποκλείεται.</strong></div>
+            </div>
+            <div class="excl-item" onclick="toggleExclude(this)">
+              <div class="excl-header"><span>SUPPLIERS (Προμηθευτές)</span><span class="excl-badge">Κλικ για έλεγχο</span></div>
+              <div class="excl-body">Οι τεχνικοί του προμηθευτή συνδέθηκαν στα 10 λεπτά, αλλά η βάση είχε ήδη μπλοκάρει εσωτερικά. <strong>Αποκλείεται.</strong></div>
+            </div>
+            <div class="excl-item" onclick="toggleExclude(this)">
+              <div class="excl-header"><span>SKILLS (Δεξιότητες)</span><span class="excl-badge">Κλικ για έλεγχο</span></div>
+              <div class="excl-body">Η βάση κράσαρε αυτόματα στον 201ο χρήστη πριν καν επέμβει ο τεχνικός IT. <strong>Αποκλείεται ως αρχική αιτία.</strong></div>
+            </div>
+            <div class="culprit-box" style="margin-top:10px;">
+              <h3>🎯 Ο «Ένοχος»: SYSTEMS (Λογισμικό)</h3>
+              <p style="font-size:13.5px;">Εργοστασιακό όριο 200 connections χωρίς ποτέ να γίνει Load Testing πάνω από το ιστορικό όριο των 150 χρηστών.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2️⃣ Η Μέθοδος των 5 Γιατί (5 Whys)</h3>
+            <ul>
+              <li><strong>Σύμπτωμα:</strong> Κράσαρε η πλατφόρμα εξετάσεων στους 250 φοιτητές.</li>
+              <li><strong>1ο Γιατί:</strong> Η βάση μπλόκαρε μόλις ξεπέρασε το όριο των 200 συνδέσεων.</li>
+              <li><strong>2ο Γιατί:</strong> Δεν είχε γίνει ποτέ Load Testing πάνω από 150 χρήστες.</li>
+              <li><strong>3ο Γιατί:</strong> Το IT δεν γνώριζε ότι οι φοιτητές θα ήταν 250.</li>
+              <li><strong>4ο Γιατί:</strong> Η Γραμματεία δημοσίευσε το Πλάνο Εξετάσεων χωρίς ενημέρωση του IT.</li>
+              <li><strong>5ο Γιατί (ΡΙΖΙΚΗ ΑΙΤΙΑ):</strong> Έλλειψη αλληλεπίδρασης διεργασιών (<strong>Παρ. 4.4.1β ISO 9001:2026</strong>) μεταξύ «Σπουδών» και «Υποστήριξης IT».</li>
+            </ul>
+            <div class="banner-light" style="margin-top:12px; margin-bottom:0; font-size:13px;">
+              <strong>🛑 Συμπέρασμα:</strong> Το Ishikawa φέρνει το <strong>εύρος</strong> (αποφεύγει το ανάθεμα στο IT) και τα 5 Γιατί φέρνουν το <strong>βάθος</strong> (διορθώνει τη διεργασία).
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- SLIDE 11 -->
+      <section class="slide">
+        <div class="slide-header">
+          <div class="slide-kicker">Case Study 4 • 4S Framework</div>
+          <h2 class="slide-title">🏢 Φορέας Πιστοποίησης</h2>
+          <p class="slide-subtitle">Eντοπίστε τις πιθανές αιτίες στους 4 πυλώνες (Surroundings, Systems, Suppliers, Skills)</p>
+        </div>
+
+        <div class="fishbone-wrapper">
+          <svg class="fishbone-svg" viewBox="0 0 980 265" xmlns="http://w3.org">
+            <polygon points="15,105 55,132 15,160" fill="#1b365d"/>
+            <line x1="55" y1="132" x2="730" y2="132" stroke="#1b365d" stroke-width="5"/>
+            <polygon points="722,123 742,132 722,141" fill="#0088ce"/>
+            <path d="M745,65 Q885,65 965,132 Q885,200 745,200 Z" fill="#dc2626"/>
+            <text x="835" y="106" fill="#fff" font-size="10.5" font-weight="700" text-anchor="middle">ΜΗ ΣΥΜΜΟΡΦΩΣΗ</text>
+            <text x="835" y="126" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">22% των Πιστοποιητικών</text>
+            <text x="835" y="144" fill="#fee2e2" font-size="11" text-anchor="middle">εκδόθηκε μετά τον</text>
+            <text x="835" y="160" fill="#fee2e2" font-size="11" text-anchor="middle">συμβατικό χρόνο (10 ημέρες)</text>
+
+            <g class="bone-group">
+              <line x1="250" y1="42" x2="315" y2="132" stroke="#0088ce" stroke-width="3"/>
+              <rect x="160" y="10" width="180" height="33" rx="7" fill="#1b365d"/>
+              <text x="250" y="31" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Surroundings (Περιβάλλον)</text>
+            </g>
+            <g class="bone-group">
+              <line x1="510" y1="42" x2="575" y2="132" stroke="#0088ce" stroke-width="3"/>
+              <rect x="425" y="10" width="170" height="33" rx="7" fill="#1b365d"/>
+              <text x="510" y="31" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Systems (Συστήματα)</text>
+            </g>
+            <g class="bone-group">
+              <line x1="250" y1="222" x2="315" y2="132" stroke="#0088ce" stroke-width="3"/>
+              <rect x="165" y="221" width="170" height="33" rx="7" fill="#1b365d"/>
+              <text x="250" y="242" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Suppliers (Προμηθευτές)</text>
+            </g>
+            <g class="bone-group">
+              <line x1="510" y1="222" x2="575" y2="132" stroke="#0088ce" stroke-width="3"/>
+              <rect x="425" y="221" width="170" height="33" rx="7" fill="#1b365d"/>
+              <text x="510" y="242" fill="#fff" font-size="13" font-weight="700" text-anchor="middle">Skills (Δεξιότητες)</text>
+            </g>
+          </svg>
+        </div>
+
+        <button class="btn-reveal" onclick="toggleReveal('workshop-answers')">👁️ Αποκάλυψη Πιθανών Αιτιών &amp; Σημείων Ελέγχου Επιθεωρητή</button>
+
+        <div id="workshop-answers" class="hidden-content">
+          <div class="grid-2">
+            <div class="card">
+              <h3>🌡️ Surroundings (Περιβάλλον Λειτουργίας)</h3>
+              <ul>
+                <li>Απότομη αύξηση αριθμού αιτήσεων (εποχικότητα).</li>
+                <li>Νέες κανονιστικές απαιτήσεις / μεταβατικές περίοδοι.</li>
+                <li>Αργίες / μειωμένη διαθεσιμότητα προσωπικού.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>💻 Systems (Συστήματα / Λογισμικό)</h3>
+              <ul>
+                <li>Προβλήματα ή καθυστερήσεις στο Certification Software.</li>
+                <li>Workflow bottlenecks &amp; καθυστερημένες εγκρίσεις.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>🤝 Suppliers (Προμηθευτές / Εξωτερικοί)</h3>
+              <ul>
+                <li>Καθυστέρηση αποστολής εκθέσεων από εξωτερικούς επιθεωρητές.</li>
+                <li>Καθυστέρηση τεχνικών εμπειρογνωμόνων ή μεταφράσεων.</li>
+                <li>Καθυστερημένη αποστολή διορθωτικών ενεργειών από τον πελάτη.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>🧠 Skills (Δεξιότητες / Γνώση)</h3>
+              <ul>
+                <li>Νέοι Certification Officers με ελλιπή εκπαίδευση στις διαδικασίες.</li>
+                <li>Λανθασμένη αρχική ανασκόπηση φακέλων (επιστροφές για διόρθωση).</li>
+                <li>Ελλιπής διαχείριση φόρτου εργασίας.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+      <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const navItems = document.querySelectorAll('.nav-item');
+    const counter = document.getElementById('slide-counter');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    function updateUI() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+      navItems.forEach((n, i) => n.classList.toggle('active', i === currentSlide));
+      counter.textContent = (currentSlide + 1) + ' / ' + slides.length;
+      btnPrev.disabled = currentSlide === 0;
+      btnNext.disabled = currentSlide === slides.length - 1;
+      document.getElementById('slides-container').scrollTop = 0;
+    }
+
+    function changeSlide(dir) {
+      const next = currentSlide + dir;
+      if (next >= 0 && next < slides.length) {
+        currentSlide = next;
+        updateUI();
+      }
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateUI();
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('collapsed');
+    }
+
+    function highlightPillar(boneEl, cardId) {
+      const slide = boneEl.closest('.slide');
+      const allBones = slide.querySelectorAll('.bone-group');
+      const allCards = slide.querySelectorAll('.pillar-card');
+      const targetCard = document.getElementById(cardId);
+      const isAlreadyHighlighted = boneEl.classList.contains('highlighted');
+
+      allBones.forEach(b => b.classList.remove('highlighted', 'dimmed'));
+      allCards.forEach(c => c.classList.remove('active-card'));
+
+      if (!isAlreadyHighlighted) {
+        allBones.forEach(b => { if (b !== boneEl) b.classList.add('dimmed'); });
+        boneEl.classList.add('highlighted');
+        if (targetCard) targetCard.classList.add('active-card');
+      }
+    }
+
+    function toggleExclude(el) {
+      el.classList.toggle('excluded');
+      const badge = el.querySelector('.excl-badge');
+      badge.textContent = el.classList.contains('excluded') ? 'ΑΠΟΚΛΕΙΣΤΗΚΕ' : 'Κλικ για έλεγχο';
+    }
+
+    function toggleReveal(id) {
+      document.getElementById(id).classList.toggle('shown');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'ArrowLeft') changeSlide(-1);
+    });
+
+    // Προστασία περιεχομένου
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'F12') e.preventDefault();
+      if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'u', 's', 'a'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase())) {
+        e.preventDefault();
+      }
+    });
+
+    // Κεφαλίδα εκτύπωσης: 1 φορά σε κάθε διαφάνεια με τον τίτλο <title> αριστερά & Διαφάνεια X από Y δεξιά
+    slides.forEach((s, i) => {
+      const hdr = document.createElement('div');
+      hdr.className = 'print-header';
+      hdr.innerHTML = '<span>' + document.title + '</span><span>Διαφάνεια ' + (i + 1) + ' από ' + slides.length + '</span>';
+      s.insertBefore(hdr, s.firstChild);
+    });
+
+    window.addEventListener('beforeprint', () => {
+      slides.forEach(s => s.style.display = 'block');
+    });
+
+    window.addEventListener('afterprint', () => {
+      slides.forEach(s => s.style.display = '');
+      updateUI();
+    });
+
+    updateUI();
+  </script>
+
+</body>
+</html>
