@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Homework 4: Κεφάλαιο 8 – Λειτουργία (Παρ. 8.1 – 8.5.4)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --error: #dc2626;
+      --error-bg: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      margin: 0;
+      padding: 24px 16px;
+      line-height: 1.6;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    input, textarea {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #ffffff;
+      padding: 28px 32px;
+    }
+    .badge-top {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    header h1 { margin: 0 0 6px 0; font-size: 1.65rem; font-weight: 700; }
+    header p { margin: 0; opacity: 0.92; font-size: 0.96rem; }
+    .content { padding: 28px 32px; }
+    .student-box {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .student-box label { font-weight: 700; color: var(--primary); font-size: 1.02rem; }
+    .student-box input {
+      flex: 1;
+      min-width: 250px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #ffffff;
+    }
+    .intro-box {
+      background: #f8fafc;
+      border-left: 5px solid var(--primary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 8px 8px 0;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+    }
+    .intro-box h3 { margin: 0 0 8px 0; color: var(--primary); font-size: 1.15rem; }
+    .intro-box p { margin: 0 0 8px 0; }
+    .intro-box p:last-child { margin-bottom: 0; }
+    .case-block {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }
+    .case-block h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      color: var(--primary);
+      font-size: 1.18rem;
+    }
+    .case-block p { margin-top: 0; margin-bottom: 12px; }
+    .case-block ol, .case-block ul { margin: 8px 0 14px 0; padding-left: 22px; }
+    .case-block li { margin-bottom: 8px; }
+    .question-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+      margin-top: 16px;
+      margin-bottom: 10px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+    .answer-label {
+      display: block;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+    textarea {
+      width: 100%;
+      min-height: 130px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    textarea:focus, input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    .field-error { border: 2px solid var(--error) !important; background-color: var(--error-bg) !important; }
+    .error-banner {
+      display: none;
+      background-color: var(--error-bg);
+      color: var(--error);
+      border: 1px solid #fecaca;
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .actions { text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .btn-print {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
+    }
+    .btn-print:hover { background-color: #172554; }
+    footer {
+      background: #f8fafc;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .container { box-shadow: none; border: none; max-width: 100%; }
+      header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .actions, .error-banner { display: none !important; }
+      textarea { border: 1px solid #94a3b8; min-height: auto; overflow: visible; }
+      .case-block { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge-top">Εκπαιδευτικό Υλικό • Homework 4 • Κεφάλαιο 8 (Παρ. 8.1 – 8.5.4)</div>
+    <h1>ISO 9001:2026 — Επιθεώρηση Διεργασιών Λειτουργίας (Μέρος Α)</h1>
+    <p>Μελέτη Περιπτώσεων Επιθεώρησης • Σεμινάριο Επικεφαλής Επιθεωρητών ΣΔΠ</p>
+  </header>
+  <div class="content">
+    <div class="student-box">
+      <label for="studentName">👤 ΟΝΟΜΑΤΕΠΩΝΥΜΟ ΕΚΠΑΙΔΕΥΟΜΕΝΟΥ:</label>
+      <input type="text" id="studentName" class="required-field" placeholder="Συμπληρώστε το ονοματεπώνυμό σας...">
+    </div>
+    <div class="intro-box">
+      <h3>🧭 Οδηγίες Εργασίας</h3>
+      <p>
+        Μελετήστε προσεκτικά τα <strong>3 παρακάτω πραγματικά περιστατικά επιθεώρησης</strong>. Σε όλες τις περιπτώσεις, ο επιθεωρούμενος Οργανισμός διαθέτει εύλογες αιτιολογίες.
+      </p>
+      <p>
+        Ενεργώντας ως <strong>Επικεφαλής Επιθεωρητής (Lead Auditor)</strong>, αξιολογήστε κριτικά κάθε περίπτωση, προσδιορίστε <strong>τι αντικειμενικές αποδείξεις (audit trails) θα ζητήσετε</strong>, κρίνετε αν προκύπτει <strong>Μη Συμμόρφωση</strong> ή <strong>Συμμόρφωση</strong> και τεκμηριώστε τη θέση σας με τις σχετικές παραγράφους του <strong>ISO 9001:2026</strong>.
+      </p>
+    </div>
+    
+    <!-- ΠΕΡΙΣΤΑΤΙΚΟ 1 -->
+    <div class="case-block">
+      <h3>Περιστατικό 1</h3>
+      <p>
+        Επιθεωρείτε εταιρεία κατασκευής μεταλλικών ιατροτεχνολογικών εξαρτημάτων. Στο Μητρώο Εγκεκριμένων Προμηθευτών βλέπετε:
+      </p>
+      <ul>
+        <li><strong>Προμηθευτής Α:</strong> Προμηθεύει τυποποιημένες ανοξείδωτες βίδες (με πιστοποιητικό υλικού EN 10204 3.1).</li>
+        <li><strong>Προμηθευτής Β:</strong> Αναλαμβάνει ως υπεργολάβος (φασόν) την <strong>ηλεκτροστατική βαφή και θερμική σκλήρυνση</strong> των εξαρτημάτων, τα οποία μετά επιστρέφουν για τελική συσκευασία.</li>
+      </ul>
+      <p>
+        Ο Υπεύθυνος Προμηθειών σάς δηλώνει: <em>«Εφαρμόζουμε ακριβώς τα ίδια κριτήρια αξιολόγησης και στους δύο: τιμή, χρόνος παράδοσης και οπτικός έλεγχος κατά την παραλαβή. Επειδή ο Προμηθευτής Β είναι πιστοποιημένος κατά ISO 9001, βασιζόμαστε στο πιστοποιητικό του και δεν κάνουμε κανέναν περαιτέρω έλεγχο στη διεργασία βαφής και σκλήρυνσης, παρά μόνο τον οπτικό έλεγχο παραλαβής».</em>
+      </p>
+      <div class="question-title">Ζητούμενο 1: Αρκεί η πιστοποίηση ISO 9001 του Προμηθευτή Β και ο οπτικός έλεγχος παραλαβής; Εξηγήστε τεκμηριωμένα τι καλύπτει το πιστοποιητικό του Προμηθευτή Β, τι ΔΕΝ καλύπτει και τι οφείλει να πράξει η επιθεωρούμενη εταιρεία σύμφωνα με το ISO 9001:2026.</div>
+      <label class="answer-label" for="ans2">✍ Η απάντησή σας:</label>
+      <textarea id="ans2" class="required-field" placeholder="Καταγράψτε εδώ την τεκμηριωμένη απάντησή σας για το Περιστατικό 2..."></textarea>
+    </div>
+    <!-- ΠΕΡΙΣΤΑΤΙΚΟ 2 -->
+    <div class="case-block">
+      <h3>Περιστατικό 2</h3>
+      <p>
+        Επιθεωρείτε βιομηχανία παραγωγής έτοιμων γευμάτων και σαλτσών (εφαρμόζει σύστημα HACCP και υπάγεται σε απαιτήσεις επισήμανσης/αλλεργιογόνων Ε.Ε., υλικών σε επαφή με τρόφιμα και μικροβιολογικών κριτηρίων). Όταν ρωτάτε τον Διευθυντή Ποιότητας πώς διασφαλίζεται ότι οι προδιαγραφές και οι ετικέτες των προϊόντων παραμένουν ενήμερες με την ισχύουσα νομοθεσία, σας απαντά:
+      </p>
+      <p>
+        <em>«Συνεργαζόμαστε με εξωτερικό σύμβουλο. Όταν υπάρξει κάποια νομοθετική αλλαγή, το μαθαίνουμε από τον σύμβουλο ή τον κλαδικό τύπο, και τότε προσαρμόζουμε τις ετικέτες μας. Άλλωστε, η συμμόρφωση με τη νομοθεσία τροφίμων αποτελεί αντικείμενο ελέγχου του ΕΦΕΤ και όχι της επιθεώρησης ISO 9001».</em>
+      </p>
+      <div class="question-title">Ζητούμενο 2: (α) Πώς απαντάτε στην τοποθέτηση του Διευθυντή Ποιότητας σχετικά με τον ρόλο και το εύρος της επιθεώρησης ISO 9001; (β) Πώς θα επιθεωρήσετε στην πράξη τη διεργασία εντοπισμού, επικαιροποίησης και ενσωμάτωσης της νομοθεσίας στις προδιαγραφές του προϊόντος και ποια αντικειμενικά τεκμήρια θα ζητήσετε;</div>
+      <label class="answer-label" for="ans3">✍ Η απάντησή σας:</label>
+      <textarea id="ans3" class="required-field" placeholder="Καταγράψτε εδώ την τεκμηριωμένη απάντησή σας για το Περιστατικό 3..."></textarea>
+    </div>
+    <!-- ΠΕΡΙΣΤΑΤΙΚΟ 3 -->
+    <div class="case-block">
+      <h3>Περιστατικό 3</h3>
+      <p>
+        Επιθεωρείτε εταιρεία βιομηχανικού σχεδιασμού &amp; εκτύπωσης συσκευασιών υψηλών απαιτήσεων. Οι πελάτες στέλνουν ψηφιακά αρχεία υψηλής ανάλυσης με κατοχυρωμένα εμπορικά σήματα και νέες συσκευασίες προϊόντων που <strong>δεν έχουν κυκλοφορήσει ακόμα στην αγορά</strong> (εμπιστευτικά λανσαρίσματα).
+      </p>
+      <p>
+        Κατά την επιθεώρηση στο τμήμα προεκτύπωσης (<em>Pre-press</em>), διαπιστώνετε ότι τα αρχεία των πελατών αποθηκεύονται σε έναν κοινόχρηστο φάκελο δικτύου (<code>\\Server\Public\Clients</code>), στον οποίο έχουν πλήρη πρόσβαση ανάγνωσης και αντιγραφής όλοι οι εργαζόμενοι της εταιρείας (ακόμη και τμημάτων άσχετων με την παραγωγή/σχεδιασμό). Επιπλέον, κατά τη συνέντευξη, ο Υπεύθυνος Δημιουργικού αναφέρει παρεμπιπτόντως ότι πριν από 2 μήνες χάθηκε ένα USB stick με σχέδια πελάτη κατά τη μεταφορά σε εξωτερικό τυπογραφείο, αλλά <em>«επειδή υπήρχε αντίγραφο στον server, το ξαναστείλαμε αμέσως και δεν χρειάστηκε να ενοχλήσουμε τον πελάτη»</em>.
+      </p>
+      <div class="question-title">Ζητούμενο 3: (α) Πώς αντιμετωπίζει το ISO 9001:2026 τα ψηφιακά αρχεία και τα ακυκλοφόρητα σχέδια των πελατών; (β) Ποιες 2 διακριτές αποκλίσεις (Μη Συμμορφώσεις) προκύπτουν από τα ευρήματα και με ποια συγκεκριμένη παράγραφο του προτύπου τεκμηριώνονται;</div>
+      <label class="answer-label" for="ans4">✍ Η απάντησή σας:</label>
+      <textarea id="ans4" class="required-field" placeholder="Καταγράψτε εδώ την τεκμηριωμένη απάντησή σας για το Περιστατικό 4..."></textarea>
+    </div>
+    <div id="errorBanner" class="error-banner">
+      ⚠️ Παρακαλούμε συμπληρώστε το ονοματεπώνυμό σας καθώς και όλα τα πεδία απαντήσεων πριν προχωρήσετε στην αποθήκευση/εκτύπωση!
+    </div>
+    <div class="actions">
+      <button type="button" class="btn-print" onclick="validateAndPrint()">
+        Αποθήκευση &amp; 💾 Λήψη Εργασίας (PDF)
+      </button>
+    </div>
+  </div>
+  <footer>
+    Σεμινάριο Επιθεωρητών Συστημάτων Διαχείρισης Ποιότητας ISO 9001:2026
+  </footer>
+</div>
+<script>
+  // 1. Αποκλεισμός δεξιού κλικ
+  document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+  });
+  // 2. Αποκλεισμός copy / cut εκτός των πεδίων συμπλήρωσης
+  document.addEventListener('copy', function(e) {
+    const activeTag = document.activeElement.tagName;
+    if (activeTag !== 'INPUT' && activeTag !== 'TEXTAREA') {
+      e.preventDefault();
+    }
+  });
+  document.addEventListener('cut', function(e) {
+    const activeTag = document.activeElement.tagName;
+    if (activeTag !== 'INPUT' && activeTag !== 'TEXTAREA') {
+      e.preventDefault();
+    }
+  });
+  // 3. Αποκλεισμός συντομεύσεων αντιγραφής, αποθήκευσης και προβολής κώδικα
+  document.addEventListener('keydown', function(e) {
+    const activeTag = document.activeElement.tagName;
+    const isTypingField = (activeTag === 'INPUT' || activeTag === 'TEXTAREA');
+    if (e.ctrlKey || e.metaKey) {
+      const key = e.key.toLowerCase();
+      if (key === 'u' || key === 's') {
+        e.preventDefault();
+      }
+      if (!isTypingField && (key === 'c' || key === 'x' || key === 'a')) {
+        e.preventDefault();
+      }
+    }
+    if (e.key === 'F12') {
+      e.preventDefault();
+    }
+  });
+  // 4. Έλεγχος υποχρεωτικών πεδίων πριν την εκτύπωση
+  function validateAndPrint() {
+    const fields = document.querySelectorAll('.required-field');
+    const errorBanner = document.getElementById('errorBanner');
+    let allFilled = true;
+    let firstEmptyField = null;
+    fields.forEach(function(field) {
+      if (field.value.trim() === '') {
+        field.classList.add('field-error');
+        allFilled = false;
+        if (!firstEmptyField) {
+          firstEmptyField = field;
+        }
+      } else {
+        field.classList.remove('field-error');
+      }
+    });
+    if (!allFilled) {
+      errorBanner.style.display = 'block';
+      if (firstEmptyField) {
+        firstEmptyField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstEmptyField.focus();
+      }
+      return;
+    }
+    errorBanner.style.display = 'none';
+    document.querySelectorAll('textarea').forEach(function(ta) {
+      ta.style.height = 'auto';
+      ta.style.height = (ta.scrollHeight + 10) + 'px';
+    });
+    window.print();
+  }
+  // Αφαίρεση κόκκινου πλαισίου κατά τη συμπλήρωση
+  document.querySelectorAll('.required-field').forEach(function(field) {
+    field.addEventListener('input', function() {
+      if (this.value.trim() !== '') {
+        this.classList.remove('field-error');
+      }
+    });
+  });
+</script>
+</body>
+</html>
+
