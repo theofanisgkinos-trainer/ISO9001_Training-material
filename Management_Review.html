@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ΕΝΤ-04 | ISO 9001_2026 Πρακτικά Ανασκόπησης από τη Διοίκηση</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 15px; }
+  .box { max-width: 1100px; margin: 0 auto; background: #fff; padding: 28px; border-radius: 8px; border-top: 6px solid #0f4c81; }
+  .head { border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .head h1 { font-size: 18px; color: #0f4c81; margin: 0; }
+  .badge { background: #0f4c81; color: #fff; padding: 5px 12px; border-radius: 5px; font-weight: bold; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 6px; margin-bottom: 18px; font-size: 13px; }
+  .grid div { display: flex; align-items: center; gap: 6px; }
+  .grid input, .grid select { flex: 1; border: none; border-bottom: 1px solid #94a3b8; background: transparent; font-size: 13px; padding: 2px 4px; }
+  h2 { color: #0f4c81; font-size: 15px; margin: 20px 0 8px 0; display: flex; justify-content: space-between; align-items: center; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 12px; table-layout: fixed; }
+  th, td { border: 1px solid #cbd5e1; padding: 6px 7px; text-align: left; word-wrap: break-word; vertical-align: top; }
+  th { background: #0f4c81; color: #fff; }
+  tr:nth-child(even) { background: #f8fafc; }
+  td input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+  td textarea, td input[type="text"] { width: 100%; border: none; background: transparent; font-size: 12px; color: #1e293b; font-family: inherit; box-sizing: border-box; resize: vertical; }
+  .signs { display: flex; justify-content: space-between; margin-top: 25px; font-size: 13px; padding-top: 15px; border-top: 1px solid #e2e8f0; }
+  .btn-add { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 5px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .btn-print { background: #0f4c81; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; margin-top: 18px; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .box { border-top: none; padding: 0; max-width: 100%; }
+    .btn-add, .btn-print { display: none !important; }
+    @page { size: A4 landscape; margin: 10mm; }
+  }
+</style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" oncut="return false;">
+<div class="box">
+  <div class="head">
+    <div><h1>ΠΡΑΚΤΙΚΑ ΑΝΑΣΚΟΠΗΣΗΣ ΑΠΟ ΤΗ ΔΙΟΙΚΗΣΗ</h1><small>CARGO LINES I.K.Ε. | Θέση Λεστινίτσα, Αφίδνες Αττικής | ΔΙΑ-03 (ISO 9001:2026 § 9.3)</small></div>
+    <span class="badge">ΕΝΤ-04 | Έκδ. 1.0</span>
+  </div>
+  <div class="grid">
+    <div><strong>Ημερομηνία Συνεδρίασης:</strong><input placeholder="ΗΗ/ΜΜ/ΕΕΕΕ"></div>
+    <div><strong>Είδος Ανασκόπησης:</strong><select><option>Ετήσια Τακτική Ανασκόπηση</option><option>Ενδιάμεση / Έκτακτη Ανασκόπηση</option></select></div>
+    <div style="grid-column: span 2;"><strong>Συμμετέχοντες:</strong><input value="Θωμάς Μακρυκώστας (Διαχειριστής), Στέλιος Κοντογιώργης (Υπεύθυνος Ποιότητας), Υπεύθυνος Αποθήκης / Κίνησης"></div>
+  </div>
+
+  <h2><span>1. Θέματα Εισόδου (Δεδομένα προς Αξιολόγηση – § 9.3.2)</span><button class="btn-add" onclick="addInputTopic()">+ Προσθήκη Θέματος</button></h2>
+  <table id="tIn">
+    <colgroup><col style="width:5%"><col style="width:38%"><col style="width:57%"></colgroup>
+    <thead><tr><th style="text-align:center;">✔</th><th>Θέμα Εισόδου (Τσεκάρετε όσα συζητήθηκαν)</th><th>Δεδομένα, Ευρήματα & Σχόλια Αξιολόγησης</th></tr></thead>
+    <tbody>
+      <tr><td style="text-align:center;"><input type="checkbox" checked></td><td>1. Κατάσταση ενεργειών από προηγούμενες ανασκοπήσεις διοίκησης</td><td><textarea rows="2" placeholder="π.χ. 1η Ανασκόπηση ΣΔΠ – Δεν υπάρχουν εκκρεμότητες..."></textarea></td></tr>
+      <tr><td style="text-align:center;"><input type="checkbox" checked></td><td>2. Αλλαγές σε εξωτερικά/εσωτερικά ζητήματα, σχετικές απαιτήσεις των ενδιαφερόμενων μερών (4.2), νομοθεσία, εγκαταστάσεις & στόλο</td><td><textarea rows="2" placeholder="π.χ. Τοποθέτηση λωριδοκουρτινών PVC στις 3 ράμπες αποθήκης..."></textarea></td></tr>
+      <tr><td style="text-align:center;"><input type="checkbox" checked></td><td>3. Αποτελέσματα επικαιροποίησης ΣΔΠ & παρακολούθησης KPIs</td><td><textarea rows="2" placeholder="π.χ. Ομαλή τήρηση καθαρισμού αποθήκης & ελέγχων QR φορτηγών..."></textarea></td></tr>
+      <tr><td style="text-align:center;"><input type="checkbox" checked></td><td>4. Επαλήθευση, Εσωτερικές Επιθεωρήσεις (ΕΝΤ-03) & Δοκιμή Ιχνηλασιμότητας (ΕΝΤ-06)</td><td><textarea rows="2" placeholder="π.χ. Επιτυχής εσωτερική επιθεώρηση..."></textarea></td></tr>
+      <tr><td style="text-align:center;"><input type="checkbox" checked></td><td>5. Έλεγχοι & Επιθεωρήσεις τρίτων (Εποπτικές Αρχές, Πελάτες, Φορέας)</td><td><textarea rows="2" placeholder="π.χ. Μηδενικές παρατηρήσεις από ελέγχους πελατών / αρχών..."></textarea></td></tr>
+      <tr><td style="text-align:center;"><input type="checkbox" checked></td><td>6. Μη συμμορφώσεις, διορθωτικές ενέργειες (ΕΝΤ-05), παράπονα & έκτακτες ανάγκες</td><td><textarea rows="2" placeholder="π.χ. Μηδενικά παράπονα πελατών & μηδενικά περιστατικά επιμόλυνσης..."></textarea></td></tr>
+      <tr><td style="text-align:center;"><input type="checkbox" checked></td><td>7. Αξιολόγηση & Επαναξιολόγηση Εξωτερικών Παρόχων / Προμηθευτών (ΟΕ-05 / § 8.4)</td><td><textarea rows="2" placeholder="π.χ. Εγκρίνεται η συνέχιση συνεργασίας με συνεργείο απεντόμωσης, συνεργεία & προμηθευτές..."></textarea></td></tr>
+      <tr><td style="text-align:center;"><input type="checkbox" checked></td><td>8. Ανασκόπηση Απειλών & Ευκαιριών & αποτελεσματικότητα ενεργειών (ΕΝΤ-11 / § 6.1)</td><td><textarea rows="2" placeholder="π.χ. Αξιολόγηση κινδύνων στόλου/υποδομών – αποτελεσματικά τα προληπτικά μέτρα..."></textarea></td></tr>
+      <tr><td style="text-align:center;"><input type="checkbox" checked></td><td>9. Επίτευξη Στόχων Ποιότητας (ΕΝΤ-11 / § 6.2) & Επάρκεια Πόρων</td><td><textarea rows="2" placeholder="π.χ. 100% επίτευξη στόχων 2026 & ολοκλήρωση εκπαίδευσης προσωπικού (ΕΝΤ-10)..."></textarea></td></tr>
+      <tr><td style="text-align:center;"><input type="checkbox" checked></td><td>10. Ευκαιρίες για συνεχή βελτίωση του ΣΔΠ</td><td><textarea rows="2" placeholder="π.χ. Πλήρης ψηφιοποίηση αρχείων ελέγχων & αναβάθμιση εξοπλισμού αποθήκης..."></textarea></td></tr>
+    </tbody>
+  </table>
+  <h2><span>2. Θέματα Εξόδου – Συμπεράσματα & Αποφάσεις Διοίκησης (§ 9.3.3)</span><button class="btn-add" onclick="addDecision()">+ Προσθήκη Απόφασης</button></h2>
+  <table id="tOut">
+    <colgroup><col style="width:5%"><col style="width:32%"><col style="width:39%"><col style="width:13%"><col style="width:11%"></colgroup>
+    <thead><tr><th style="text-align:center;">✔</th><th>Κατηγορία Απόφασης (§ 9.3.3)</th><th>Συγκεκριμένη Απόφαση / Ενέργεια Βελτίωσης</th><th>Υπεύθυνος</th><th>Προθεσμία</th></tr></thead>
+    <tbody>
+      <tr>
+        <td style="text-align:center;"><input type="checkbox" checked></td>
+        <td>1. Ευκαιρίες συνεχούς βελτίωσης ΣΔΠ</td>
+        <td><textarea rows="2" placeholder="π.χ. Διατήρηση & επέκταση ψηφιακής καταγραφής ελέγχων μέσω QR Code..."></textarea></td>
+        <td><input type="text" placeholder="Υπεύθυνος..."></td>
+        <td><input type="text" placeholder="Ημ/νία..."></td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><input type="checkbox" checked></td>
+        <td>2. Ανάγκη επικαιροποίησης ΣΔΠ, Πολιτικής Ποιότητας</td>
+        <td><textarea rows="2" placeholder="π.χ. Η Πολιτική & οι Στόχοι (ΕΝΤ-11) παραμένουν επίκαιροι και κατάλληλοι..."></textarea></td>
+        <td><input type="text" placeholder="Υπεύθυνος..."></td>
+        <td><input type="text" placeholder="Ημ/νία..."></td>
+      </tr>
+      <tr>
+        <td style="text-align:center;"><input type="checkbox" checked></td>
+        <td>3. Ανάγκες σε πόρους (υποδομές, εξοπλισμός, προσωπικό, εξωτερικοί πάροχοι)</td>
+        <td><textarea rows="2" placeholder="π.χ. Έγκριση προϋπολογισμού συντήρησης στόλου & ετήσιας εκπαίδευσης..."></textarea></td>
+        <td><input type="text" placeholder="Υπεύθυνος..."></td>
+        <td><input type="text" placeholder="Ημ/νία..."></td>
+      </tr>
+    </tbody>
+  </table>
+
+<div style="background: #f0f9ff; border-left: 4px solid #0f4c81; padding: 10px 14px; font-size: 12.5px; margin: 14px 0; line-height: 1.5;">
+    <strong>Συνολική Αξιολόγηση ΣΔΠ (ISO 9001:2026 § 9.3.1):</strong><br>
+    Βάσει των ανωτέρω δεδομένων εισόδου και αποφάσεων, η Ανώτατη Διοίκηση επιβεβαιώνει ότι το Σύστημα Διαχείρισης Ποιότητας (ΣΔΠ) της CARGO LINES Ι.Κ.Ε. παραμένει συνεχώς:<br>
+    <label style="margin-left:8px;"><input type="checkbox" checked> <strong>Κατάλληλο</strong> (<em>Suitable</em>)</label>
+    <label style="margin-left:8px;"><input type="checkbox" checked> <strong>Επαρκές</strong> (<em>Adequate</em>)</label>
+    <label style="margin-left:8px;"><input type="checkbox" checked> <strong>Αποτελεσματικό</strong> (<em>Effective</em>)</label>
+    <label style="margin-left:8px;"><input type="checkbox" checked> <strong>Στρατηγικά Ευθυγραμμισμένο</strong> (<em>Aligned</em>)</label>
+  </div>
+
+  <div class="signs">
+    <div><strong>Ο Διαχειριστής (Έγκριση Πρακτικών):</strong><br><br>Θωμάς Μακρυκώστας _______________________</div>
+    <div><strong>Ο Υπεύθυνος Ποιότητας (Σύνταξη Πρακτικών):</strong><br><br>Στέλιος Κοντογιώργης _________________________</div>
+  </div>
+
+  <div style="text-align:right;"><button class="btn-print" onclick="printDoc('ΕΝΤ.04')">🖨️ Αποθήκευση PDF / Εκτύπωση</button></div>
+</div>
+<script>
+  function addInputTopic() {
+    const tbody = document.getElementById('tIn').querySelector('tbody');
+    const tr = tbody.insertRow();
+    tr.innerHTML = `
+      <td style="text-align:center;"><input type="checkbox" checked></td>
+      <td><textarea rows="2" placeholder="Νέο θέμα εισόδου..."></textarea></td>
+      <td><textarea rows="2" placeholder="Δεδομένα, ευρήματα & σχόλια αξιολόγησης..."></textarea></td>`;
+  }
+  function addDecision() {
+    const tbody = document.getElementById('tOut').querySelector('tbody');
+    const tr = tbody.insertRow();
+    tr.innerHTML = `
+      <td style="text-align:center;"><input type="checkbox" checked></td>
+      <td><textarea rows="2" placeholder="Κατηγορία απόφασης..."></textarea></td>
+      <td><textarea rows="2" placeholder="Περιγραφή απόφασης / ενέργειας..."></textarea></td>
+      <td><input type="text" placeholder="Υπεύθυνος..."></td>
+      <td><input type="text" placeholder="Ημ/νία..."></td>`;
+  }
+  function printDoc(code) {
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    document.title = `${code}_${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}`;
+    window.print();
+  }
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && ['c','x','u','s'].includes(e.key.toLowerCase())) e.preventDefault();
+  });
+</script>
+</body>
+</html>
